@@ -1,12 +1,12 @@
 # agent-plugins
 
-Plugins from tresbientech, for Claude Code, Codex, the ChatGPT app, Antigravity
-and Cursor.
+The Drupal Code Query MCP server as a plugin, for Claude Code, Codex, the
+ChatGPT app, Antigravity and Cursor. The marketplace lists only plugins that
+this repo contains, so that the Claude plugin directory accepts it.
 
 | Plugin | What it has |
 |---|---|
 | `drupal-code-query` | The Drupal Code Query MCP server: Drupal core API changes, review queues, contrib usage, upgrades, patches, code search, SQL and WordPal. |
-| `skinsuit` | Rules, hooks and a checker so that a coding agent writes plain, factual text. Source: [tresbientech/skinsuit](https://github.com/tresbientech/skinsuit). |
 
 ## Install
 
@@ -31,9 +31,6 @@ agy plugin install https://github.com/tresbientech/agent-plugins/tree/main/plugi
 ```
 
 Cursor reads `.cursor-plugin/marketplace.json`, which lists `drupal-code-query`.
-
-Install `skinsuit` the same way, with `skinsuit@tresbientech`. It is not in the
-Cursor list yet.
 
 ## Layout
 

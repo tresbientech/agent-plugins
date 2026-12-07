@@ -7,7 +7,15 @@
     "url": "https://github.com/tresbientech"
   },
   "homepage": "https://mcp.tresbien.tech",
+  "privacyPolicyUrl": "https://mcp.tresbien.tech/privacy",
   "repository": "https://github.com/tresbientech/agent-plugins",
   "license": "MIT",
-  "keywords": ["drupal", "mcp", "upgrade", "change-records", "code-search"]
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "drupal",
+    "mcp",
+    "upgrade",
+    "change-records",
+    "code-search"
+  ]
 }
