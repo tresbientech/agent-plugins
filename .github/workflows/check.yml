@@ -1,0 +1,18 @@
+name: check
+
+on: [push, pull_request]
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON parses
+        run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 jq empty
+      # Each host reads its own MCP file, so the URL is in three places.
+      - name: MCP URLs match
+        run: |
+          for d in plugins/*/; do
+            n=$(jq -r '.mcpServers[].url' "$d.mcp.json" "$d/mcp.json" "$d/mcp_config.json" | sort -u | wc -l)
+            if [ "$n" -ne 1 ]; then echo "::error::$d has $n different MCP URLs"; exit 1; fi
+          done

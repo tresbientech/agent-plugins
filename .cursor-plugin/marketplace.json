@@ -1,0 +1,14 @@
+{
+  "name": "tresbientech",
+  "owner": {
+    "name": "tresbientech",
+    "url": "https://github.com/tresbientech"
+  },
+  "plugins": [
+    {
+      "name": "drupal-code-query",
+      "source": "plugins/drupal-code-query",
+      "description": "Drupal core API changes, review queues, contrib usage, upgrades, patches, code search, SQL, WordPal."
+    }
+  ]
+}

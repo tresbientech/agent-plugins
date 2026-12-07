@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "drupal-code-query",
+  "version": "1.0.0",
+  "description": "Drupal core API changes, review queues, contrib usage, upgrades, patches, code search, SQL, WordPal.",
+  "author": {
+    "name": "tresbientech",
+    "url": "https://github.com/tresbientech"
+  },
+  "homepage": "https://mcp.tresbien.tech",
+  "repository": "https://github.com/tresbientech/agent-plugins",
+  "license": "MIT",
+  "keywords": ["drupal", "mcp", "upgrade", "change-records", "code-search"]
+}
