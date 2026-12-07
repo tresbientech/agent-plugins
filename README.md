@@ -6,7 +6,7 @@ this repo contains, so that the Claude plugin directory accepts it.
 
 | Plugin | What it has |
 |---|---|
-| `drupal-code-query` | The Drupal Code Query MCP server: Drupal core API changes, review queues, contrib usage, upgrades, patches, code search, SQL and WordPal. |
+| `drupal-code-query` | The Drupal Code Query MCP server. A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night. |
 
 ## Install
 
