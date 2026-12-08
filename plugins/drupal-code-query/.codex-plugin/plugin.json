@@ -1,6 +1,6 @@
 {
   "name": "drupal-code-query",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
   "author": {
     "name": "Très Bien Tech",
@@ -27,7 +27,6 @@
       "Which contrib modules still call drupal_set_message()?",
       "What does my site need to move to Drupal 11?"
     ],
-    "logo": "./.claude-plugin/icon.png",
     "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night."
   },
   "mcpServers": "./mcp.json"

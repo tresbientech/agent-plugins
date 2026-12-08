@@ -1,6 +1,6 @@
 {
   "name": "drupal-code-query",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
   "author": {
     "name": "Très Bien Tech",
@@ -12,7 +12,6 @@
   "privacyPolicyUrl": "https://mcp.tresbien.tech/privacy",
   "repository": "https://github.com/tresbientech/agent-plugins",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "drupal",
     "mcp",
