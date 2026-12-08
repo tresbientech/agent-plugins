@@ -13,6 +13,10 @@ jobs:
       - name: MCP URLs match
         run: |
           for d in plugins/*/; do
+            have=0
+            for f in .mcp.json mcp.json mcp_config.json; do [ -f "$d$f" ] && have=$((have + 1)); done
+            [ "$have" -eq 0 ] && continue
+            if [ "$have" -ne 3 ]; then echo "::error::$d has $have of the 3 MCP files"; exit 1; fi
             n=$(jq -r '.mcpServers[].url' "$d.mcp.json" "$d/mcp.json" "$d/mcp_config.json" | sort -u | wc -l)
             if [ "$n" -ne 1 ]; then echo "::error::$d has $n different MCP URLs"; exit 1; fi
           done

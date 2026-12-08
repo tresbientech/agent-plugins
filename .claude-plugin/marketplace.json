@@ -5,12 +5,17 @@
     "name": "tresbientech",
     "url": "https://github.com/tresbientech"
   },
-  "description": "The Drupal Code Query MCP server, as a plugin for Claude Code.",
+  "description": "Drupal plugins for Claude Code: the Drupal Code Query MCP server, and the drupal.org AI policy for contributors.",
   "plugins": [
     {
       "name": "drupal-code-query",
       "source": "./plugins/drupal-code-query",
       "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night."
+    },
+    {
+      "name": "drupal-contrib",
+      "source": "./plugins/drupal-contrib",
+      "description": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use."
     }
   ]
 }
