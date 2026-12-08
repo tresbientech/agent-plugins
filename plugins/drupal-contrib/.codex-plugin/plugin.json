@@ -1,6 +1,6 @@
 {
   "name": "drupal-contrib",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
   "author": {
     "name": "Très Bien Tech",
@@ -24,7 +24,6 @@
     "defaultPrompt": [
       "Help me work on https://www.drupal.org/i/3635987"
     ],
-    "logo": "./.claude-plugin/icon.png",
     "longDescription": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use."
   },
   "skills": "./skills/"

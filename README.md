@@ -84,6 +84,4 @@ runs Drupal Code Query and maintains these plugins.
 
 MIT
 
-Drupal is a registered trademark of Dries Buytaert. The icon of
-`drupal-contrib` is the Drupal logo, unaltered, used under the
-[trademark policy of Drupal](https://www.drupal.org/about/trademark).
+Drupal is a registered trademark of Dries Buytaert.
