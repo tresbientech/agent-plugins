@@ -36,7 +36,7 @@
       },
       "review": {
         "prompts": [
-          "Which Drupal core versions does Webform support? Show its two latest releases.",
+          "Which Drupal core versions does Webform support? Show the two latest releases of its newest branch.",
           "Is check_markup deprecated, and when is its removal scheduled?",
           "Show three change records for Drupal 11.2 and tell me how many are in that range.",
           "What tables can I query in the Drupal dataset, and how should I join them?",
@@ -46,9 +46,9 @@
           "positive": [
             {
               "description": "Project compatibility",
-              "prompt": "Which Drupal core versions does Webform support? Show its two latest releases.",
+              "prompt": "Which Drupal core versions does Webform support? Show the two latest releases of its newest branch.",
               "tools_triggered": "project_profile",
-              "expected_behavior": "Use project=webform and releases=2. Identify Webform and report core constraints and up to two releases from the result."
+              "expected_behavior": "Use project=webform and releases=2. Identify Webform and report core constraints and up to two releases of the newest branch from the result."
             },
             {
               "description": "Symbol lifecycle",
