@@ -1,0 +1,31 @@
+{
+  "name": "drupal-contrib",
+  "version": "1.0.1",
+  "description": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
+  "author": {
+    "name": "Très Bien Tech",
+    "url": "https://tresbien.tech"
+  },
+  "homepage": "https://github.com/tresbientech/agent-plugins/tree/main/plugins/drupal-contrib",
+  "repository": "https://github.com/tresbientech/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "drupal",
+    "contribution",
+    "ai-policy",
+    "issue-queue"
+  ],
+  "interface": {
+    "displayName": "Contributing to Drupal with AI",
+    "shortDescription": "Apply the drupal.org AI policy to a contribution",
+    "developerName": "Très Bien Tech",
+    "category": "Coding",
+    "websiteURL": "https://tresbien.tech",
+    "defaultPrompt": [
+      "Help me work on https://www.drupal.org/i/3635987"
+    ],
+    "logo": "./.claude-plugin/icon.png",
+    "longDescription": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use."
+  },
+  "skills": "./skills/"
+}

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "api": {
+    "drupal-code-query": {
       "url": "https://mcp.tresbien.tech/mcp"
     }
   }

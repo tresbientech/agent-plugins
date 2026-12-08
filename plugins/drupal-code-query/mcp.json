@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "api": {
+    "drupal-code-query": {
       "type": "streamable-http",
       "url": "https://mcp.tresbien.tech/mcp"
     }
