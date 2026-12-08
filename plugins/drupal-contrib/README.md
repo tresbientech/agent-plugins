@@ -2,7 +2,15 @@
 
 A skill that applies the drupal.org
 [Policy on the use of AI when contributing to Drupal](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal).
-The install steps are in the [README of the repo](../../README.md#install).
+
+In Claude Code:
+
+```text
+/plugin install drupal-contrib --marketplace tresbientech/agent-plugins
+```
+
+The install steps for the other agents are in the
+[README of the repo](../../README.md#install).
 
 ## Tests
 

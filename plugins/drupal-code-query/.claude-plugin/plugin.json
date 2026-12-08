@@ -1,10 +1,10 @@
 {
   "name": "drupal-code-query",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
   "author": {
-    "name": "tresbientech",
-    "url": "https://github.com/tresbientech"
+    "name": "Très Bien Tech",
+    "url": "https://tresbien.tech"
   },
   "homepage": "https://mcp.tresbien.tech",
   "documentationUrl": "https://mcp.tresbien.tech",

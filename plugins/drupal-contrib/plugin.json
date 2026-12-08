@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drupal-contrib",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
   "author": {
-    "name": "tresbientech",
-    "url": "https://github.com/tresbientech"
+    "name": "Très Bien Tech",
+    "url": "https://tresbien.tech"
   },
   "homepage": "https://github.com/tresbientech/agent-plugins/tree/main/plugins/drupal-contrib",
   "repository": "https://github.com/tresbientech/agent-plugins",
