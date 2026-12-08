@@ -3,7 +3,14 @@
   "mcpServers": {
     "drupal-code-query": {
       "type": "streamable-http",
-      "url": "https://mcp.tresbien.tech/mcp"
+      "url": "https://mcp.tresbien.tech/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
