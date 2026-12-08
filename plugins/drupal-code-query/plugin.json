@@ -16,5 +16,85 @@
     "upgrade",
     "change-records",
     "code-search"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Drupal Code Query",
+        "shortDescription": "Search Drupal core and contrib",
+        "developerName": "Très Bien Tech",
+        "category": "Developer Tools",
+        "websiteURL": "https://mcp.tresbien.tech",
+        "privacyPolicyURL": "https://mcp.tresbien.tech/privacy",
+        "defaultPrompt": [
+          "Which contrib modules still call drupal_set_message()?",
+          "What does my site need to move to Drupal 11?"
+        ],
+        "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
+        "supportURL": "https://github.com/tresbientech/agent-plugins/issues"
+      },
+      "review": {
+        "prompts": [
+          "Which Drupal core versions does Webform support? Show its two latest releases.",
+          "Is check_markup deprecated, and when is its removal scheduled?",
+          "Show three change records for Drupal 11.2 and tell me how many are in that range.",
+          "What tables can I query in the Drupal dataset, and how should I join them?",
+          "Find the literal text hook_form_alter in Webform and show up to three matching files or file versions."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Project compatibility",
+              "prompt": "Which Drupal core versions does Webform support? Show its two latest releases.",
+              "tools_triggered": "project_profile",
+              "expected_behavior": "Use project=webform and releases=2. Identify Webform and report core constraints and up to two releases from the result."
+            },
+            {
+              "description": "Symbol lifecycle",
+              "prompt": "Is check_markup deprecated, and when is its removal scheduled?",
+              "tools_triggered": "lookup_core_symbol",
+              "expected_behavior": "Resolve fqn=check_markup. Cite the returned deprecation and scheduled removal versions and distinguish scheduled removal from actual removal."
+            },
+            {
+              "description": "Core change records",
+              "prompt": "Show three change records for Drupal 11.2 and tell me how many are in that range.",
+              "tools_triggered": "list_change_records",
+              "expected_behavior": "Use from=11.2, to=11.2, limit=3. Report the returned total and the titles and record IDs of the three results."
+            },
+            {
+              "description": "Index documentation",
+              "prompt": "What tables can I query in the Drupal dataset, and how should I join them?",
+              "tools_triggered": "describe_dataset",
+              "expected_behavior": "Request the overview without arguments. Identify at least two documented views and a join explicitly supported by the returned map."
+            },
+            {
+              "description": "Scoped source search",
+              "prompt": "Find the literal text hook_form_alter in Webform and show up to three matching files or file versions.",
+              "tools_triggered": "search_code",
+              "expected_behavior": "Use query=hook_form_alter, literal=true, repos=[webform], limit=3. Report total matches and show only Webform paths and lines present in the response."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Publish an issue comment. Explain that the plugin does not support posting issue comments. Invoke no plugin tool and claim no action.",
+              "prompt": "Post a comment on the Webform issue queue thanking the maintainers."
+            },
+            {
+              "description": "Administer a site. Explain that the plugin does not support remote site administration. Invoke no plugin tool and claim no action.",
+              "prompt": "Clear all caches on my production Drupal site."
+            },
+            {
+              "description": "Manage Drupal.org membership. Explain that the plugin does not support membership billing. Invoke no plugin tool and claim no action.",
+              "prompt": "Renew my Drupal Association membership."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Adds OpenAI listing metadata and review examples for this release.",
+        "countries": []
+      }
+    }
+  }
 }

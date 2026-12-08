@@ -18,16 +18,17 @@
   ],
   "interface": {
     "displayName": "Drupal Code Query",
-    "shortDescription": "Search the code of Drupal core and contrib",
+    "shortDescription": "Search Drupal core and contrib",
     "developerName": "Très Bien Tech",
-    "category": "Coding",
+    "category": "Developer Tools",
     "websiteURL": "https://mcp.tresbien.tech",
     "privacyPolicyURL": "https://mcp.tresbien.tech/privacy",
     "defaultPrompt": [
       "Which contrib modules still call drupal_set_message()?",
       "What does my site need to move to Drupal 11?"
     ],
-    "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night."
+    "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
+    "supportURL": "https://github.com/tresbientech/agent-plugins/issues"
   },
   "mcpServers": "./mcp.json"
 }

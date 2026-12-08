@@ -17,14 +17,15 @@
   ],
   "interface": {
     "displayName": "Contributing to Drupal with AI",
-    "shortDescription": "Apply the drupal.org AI policy to a contribution",
+    "shortDescription": "Guide Drupal contributions",
     "developerName": "Très Bien Tech",
-    "category": "Coding",
-    "websiteURL": "https://tresbien.tech",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/tresbientech/agent-plugins/tree/main/plugins/drupal-contrib",
     "defaultPrompt": [
       "Help me work on https://www.drupal.org/i/3635987"
     ],
-    "longDescription": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use."
+    "longDescription": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
+    "supportURL": "https://github.com/tresbientech/agent-plugins/issues"
   },
   "skills": "./skills/"
 }
