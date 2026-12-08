@@ -28,7 +28,8 @@
       "What does my site need to move to Drupal 11?"
     ],
     "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
-    "supportURL": "https://github.com/tresbientech/agent-plugins/issues"
+    "supportURL": "https://github.com/tresbientech/agent-plugins/issues",
+    "termsOfServiceURL": "https://mcp.tresbien.tech/terms"
   },
   "mcpServers": "./mcp.json"
 }

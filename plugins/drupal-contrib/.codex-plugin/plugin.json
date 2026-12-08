@@ -25,7 +25,9 @@
       "Help me work on https://www.drupal.org/i/3635987"
     ],
     "longDescription": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
-    "supportURL": "https://github.com/tresbientech/agent-plugins/issues"
+    "supportURL": "https://github.com/tresbientech/agent-plugins/issues",
+    "privacyPolicyURL": "https://mcp.tresbien.tech/privacy",
+    "termsOfServiceURL": "https://mcp.tresbien.tech/terms"
   },
   "skills": "./skills/"
 }
