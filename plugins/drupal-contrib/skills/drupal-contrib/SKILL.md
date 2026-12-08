@@ -52,6 +52,8 @@ run:
    fits.
 7. Before a push, run the local checks and fix each failure. After a push, fix
    each failure of the pipeline that the change caused.
+8. In core, after a push, run the test-only job of the pipeline, so that
+   reviewers see that the new test fails without the fix.
 
 Then list for the person the items that you could not check.
 
@@ -64,7 +66,11 @@ forum posts:
    own words, and keeps it short.
 2. Each text needs a technical insight that the person verified. Give the
    evidence for each one. When the text only repeats the thread, stop.
-3. The person reads the exact text before anyone posts it.
+3. An issue summary follows the template of the project. A bug has steps to
+   reproduce, and the proposed resolution matches the merge request.
+4. A description of a merge request has a few lines, and does not copy the
+   issue summary.
+5. The person reads the exact text before anyone posts it.
 
 ## 4. Explain the change
 
