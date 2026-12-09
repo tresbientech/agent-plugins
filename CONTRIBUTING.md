@@ -16,6 +16,12 @@ Each host reads its own files, and all of them point to the same plugin folder.
 
 Every host reads skills from the `skills/` folder of the plugin.
 
+In a plugin with an MCP server, the files for Claude Code are in a `claude/`
+subfolder, and the Claude marketplace points to that folder. The check of the
+plugin directory of Claude fails on a `mcp.json` that has fields of another
+host, such as the `extensions` block for OpenAI. Submit the `claude/` folder to
+the directory.
+
 Codex reads `.codex-plugin/plugin.json` before the root `plugin.json`. Its
 `interface` block has the display name, the developer name and the example
 prompts. The shared schema of the root manifest has no field for them. Keep
@@ -29,5 +35,6 @@ of the three files, or when its three URLs differ.
 Validate a plugin before a pull request:
 
 ```sh
-claude plugin validate plugins/<name> --profile directory
+claude plugin validate plugins/drupal-contrib --profile directory
+claude plugin validate plugins/drupal-code-query/claude --profile directory
 ```

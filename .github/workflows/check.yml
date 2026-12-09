@@ -10,13 +10,14 @@ jobs:
       - name: JSON parses
         run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 jq empty
       # Each host reads its own MCP file, so the URL is in three places.
+      # The check of the directory fails on mcp.json next to the files for Claude, so they are in claude/.
       - name: MCP URLs match
         run: |
           for d in plugins/*/; do
             have=0
-            for f in .mcp.json mcp.json mcp_config.json; do [ -f "$d$f" ] && have=$((have + 1)); done
+            for f in claude/.mcp.json mcp.json mcp_config.json; do [ -f "$d$f" ] && have=$((have + 1)); done
             [ "$have" -eq 0 ] && continue
             if [ "$have" -ne 3 ]; then echo "::error::$d has $have of the 3 MCP files"; exit 1; fi
-            n=$(jq -r '.mcpServers[].url' "$d.mcp.json" "$d/mcp.json" "$d/mcp_config.json" | sort -u | wc -l)
+            n=$(jq -r '.mcpServers[].url' "${d}claude/.mcp.json" "${d}mcp.json" "${d}mcp_config.json" | sort -u | wc -l)
             if [ "$n" -ne 1 ]; then echo "::error::$d has $n different MCP URLs"; exit 1; fi
           done
