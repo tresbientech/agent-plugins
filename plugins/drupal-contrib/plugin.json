@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drupal-contrib",
-  "version": "1.0.2",
-  "description": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
+  "version": "1.0.3",
+  "description": "Contribute to Drupal core and contrib under the Drupal AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
   "author": {
     "name": "Très Bien Tech",
     "url": "https://tresbien.tech"
@@ -25,9 +25,9 @@
         "category": "Developer Tools",
         "websiteURL": "https://github.com/tresbientech/agent-plugins/tree/main/plugins/drupal-contrib",
         "defaultPrompt": [
-          "Help me work on https://www.drupal.org/i/3635987"
+          "Help me work on Drupal issue #3635987"
         ],
-        "longDescription": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
+        "longDescription": "Contribute to Drupal core and contrib under the Drupal AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
         "supportURL": "https://github.com/tresbientech/agent-plugins/issues",
         "privacyPolicyURL": "https://mcp.tresbien.tech/privacy",
         "termsOfServiceURL": "https://mcp.tresbien.tech/terms"
@@ -40,7 +40,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Adds OpenAI listing metadata and review examples for this release.",
+        "release_notes": "Removes web addresses from the skill and the descriptions.",
         "countries": []
       }
     }

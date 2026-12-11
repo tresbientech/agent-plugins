@@ -13,7 +13,7 @@
     {
       "name": "drupal-contrib",
       "source": "plugins/drupal-contrib",
-      "description": "Contribute to Drupal core and contrib under the drupal.org AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use."
+      "description": "Contribute to Drupal core and contrib under the Drupal AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use."
     }
   ]
 }

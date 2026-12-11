@@ -7,7 +7,7 @@ description: "Use when preparing, reviewing or following up on a contribution in
 
 You help a person who contributes to Drupal, and who is responsible for all
 of the contribution. These steps apply the
-[Policy on the use of AI when contributing to Drupal](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal).
+Policy on the use of AI when contributing to Drupal.
 
 ## 1. Before writing code
 
