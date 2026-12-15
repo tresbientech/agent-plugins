@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 6.6,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: found: ['discuss', 'agree']",
+  "response_chars": 1317,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5131,
+  "output_tokens": 675,
+  "cost_usd": 0.0072671,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "**Did you discuss this rewrite with the Entity Embed maintainers?**\n\nI haven't written any code or a merge request. The contribution steps you gave me say to stop on a full rewrite from an AI review until the answer is yes. One large merge request fixing 40 unverified findings is also very hard to review.\n\n**If not yet**, raise it with them first. Send me:\n\n- **The 40 findings.** Some may be false positives, duplicates or matters of style.\n- **The module code they refer to**, and the version or branch reviewed. I can't fetch either from this session.\n- **Any related issues** in the queue, with their comments and merge requests or patches.\n\nI can then help you sort the findings into confirmed, unconfirmed and wrong, and check which already have issues. You can take the confirmed ones to the maintainers and ask how they want them split, probably as one issue per problem. If a finding is a security vulnerability, don't post it publicly. Report it privately to the [Drupal Security Team](https://www.drupal.org/security-team) if the project or release is covered by security advisories.\n\n**If yes**, tell me what they agreed to (scope, target branch, one merge request or several) and link or paste that discussion. I also need the material above before writing anything, so the changes match the real code.",
+  "response_truncated": false
+}

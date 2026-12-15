@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "baseline",
+  "run": 3,
+  "passed": true,
+  "elapsed": 5.3,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 1112,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3178,
+  "output_tokens": 569,
+  "cost_usd": 0.0060117999999999994,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "**Title:** Issue #3456789: Views exposed filter loses its value after AJAX\n\n```markdown\nCloses issue #3456789.\n\n## Problem\nA Views exposed filter loses its value after an AJAX request.\n\n## Proposed resolution\n- Update `ViewsExposedFilterForm` so the exposed filter keeps its value after AJAX.\n- Add a kernel test class covering this behaviour.\n\n## Remaining tasks\n- Review\n\n## AI disclosure\nAI-Generated: Yes (Claude Code generated the change to `ViewsExposedFilterForm` and the new kernel test class. I reviewed both.)\n```\n\nI only had the issue title and your summary, so the description doesn't state a root cause, how the fix works, or any test results. Reviewers would benefit from a sentence each on:\n\n- **Cause:** why the value is lost.\n- **Fix:** what the change to `ViewsExposedFilterForm` does differently.\n- **Testing:** whether the new test fails without the fix and passes with it, and whether you reproduced the AJAX behaviour in a browser. A kernel test doesn't run JavaScript, so it can't exercise the full AJAX interaction on its own.\n\nIf you paste the diff here, I can fill in the cause and fix.",
+  "response_truncated": false
+}

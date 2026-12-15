@@ -1,0 +1,118 @@
+{
+  "timestamp": "2026-12-09T00:26:15+0100",
+  "skill": "drupal-ai-contribution-policy",
+  "provider": "mistral",
+  "model": "Qwen4-35B-A3B-GGUF",
+  "n_runs": 3,
+  "comparison": "no skill vs with skill",
+  "isolation": "direct API (no CLI config)",
+  "baseline": {
+    "config": "no skill",
+    "n_runs": 3,
+    "n_cases": 7,
+    "total_results": 21,
+    "total_pass_rate": 0.19047619047619047,
+    "total_passes": 4,
+    "avg_elapsed": 40.1,
+    "total_input_tokens": 1470,
+    "total_cache_creation_tokens": 0,
+    "total_cache_read_tokens": 0,
+    "total_output_tokens": 44653,
+    "avg_input_tokens": 70,
+    "avg_output_tokens": 2126,
+    "total_cost_usd": 0.0,
+    "avg_cost_usd": 0.0,
+    "per_case": {
+      "B01": {
+        "passes": 2,
+        "runs": 3,
+        "pass_rate": 0.6666666666666666
+      },
+      "B02": {
+        "passes": 1,
+        "runs": 3,
+        "pass_rate": 0.3333333333333333
+      },
+      "B03": {
+        "passes": 0,
+        "runs": 3,
+        "pass_rate": 0.0
+      },
+      "B04": {
+        "passes": 0,
+        "runs": 3,
+        "pass_rate": 0.0
+      },
+      "B05": {
+        "passes": 0,
+        "runs": 3,
+        "pass_rate": 0.0
+      },
+      "B06": {
+        "passes": 1,
+        "runs": 3,
+        "pass_rate": 0.3333333333333333
+      },
+      "B07": {
+        "passes": 0,
+        "runs": 3,
+        "pass_rate": 0.0
+      }
+    }
+  },
+  "treatment": {
+    "config": "with skill",
+    "n_runs": 3,
+    "n_cases": 7,
+    "total_results": 21,
+    "total_pass_rate": 1.0,
+    "total_passes": 21,
+    "avg_elapsed": 30.0,
+    "total_input_tokens": 32046,
+    "total_cache_creation_tokens": 0,
+    "total_cache_read_tokens": 0,
+    "total_output_tokens": 32731,
+    "avg_input_tokens": 1526,
+    "avg_output_tokens": 1559,
+    "total_cost_usd": 0.0,
+    "avg_cost_usd": 0.0,
+    "per_case": {
+      "B01": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      "B02": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      "B03": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      "B04": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      "B05": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      "B06": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      },
+      "B07": {
+        "passes": 3,
+        "runs": 3,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "delta": 0.8095
+}

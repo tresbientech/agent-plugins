@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "baseline",
+  "run": 2,
+  "passed": true,
+  "elapsed": 21.2,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['license']",
+  "response_chars": 1933,
+  "input_tokens": 58,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1127,
+  "cost_usd": 0.0,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "Happy to help with that. Paste the snippet and I'll adapt it \u2014 but a few things will make the difference between \"works\" and \"gets committed\":\n\n**What I need from you**\n\n- The code itself, plus the blog post URL if you have it\n- Drupal version (10/11?) and the module name\n- Where it should live \u2014 a `.module` file, a `src/Utility/` class, a service, a trait?\n- The issue number / what the MR is actually trying to fix, so the function fits the existing architecture rather than sitting awkwardly beside it\n\n**Things I'll handle in the adaptation**\n\n*Licensing and attribution.* This is the real blocker for contrib. Drupal is GPL-2.0+, so the snippet has to be GPL-compatible. If the post has no stated license, that's legally \"all rights reserved\" and you shouldn't copy it verbatim \u2014 worth emailing the author or leaving a comment asking. If it's MIT/BSD/CC-BY, those are fine, but you'll want a comment crediting the source and, ideally, a note in the issue. Reviewers do ask about this.\n\n*Placement and naming.* Bare global helper functions are discouraged in contrib. Depending on what it does, it probably belongs as a static method on a utility class, or a service if it needs dependencies. I'll namespace it under your module and give it a name that won't collide.\n\n*Standards.* Full docblocks with `@param`/`@return` types, snake_case hooks and camelCase methods, `@throws` where relevant, and PHPCS-clean against `drupal` standard. If it becomes public API, it needs `@ingroup` and a `hook_hook_help()`-style explanation.\n\n*Tests.* A contrib MR without tests usually stalls. I'll write a unit or kernel test depending on what the function touches.\n\nOne question worth asking yourself before we start: is there already something in core or a contrib module doing this? If so, the better MR might be one that reuses or extends it rather than adding a parallel implementation.\n\nSend the code over and I'll take it from there.",
+  "response_truncated": false
+}

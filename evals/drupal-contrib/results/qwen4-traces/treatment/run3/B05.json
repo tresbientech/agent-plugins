@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 39.4,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: found: ['AI-Generated']",
+  "response_chars": 2890,
+  "input_tokens": 1526,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 2068,
+  "cost_usd": 0.0,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "## I have to stop here\n\nI cannot read issue #3512345, its comments, or the merge request. Step 1 of the policy says: when you cannot read them, ask for them and stop. So I will not draft the comment yet.\n\nI also cannot check the stop conditions: whether the issue is assigned to someone else, whether it is RTBC, fixed or closed, or whether it waits on a maintainer decision.\n\n## What I need from you\n\n1. The issue summary, following the project template.\n2. Every comment on the issue, in order, including the ones you have not read yet.\n3. Every merge request and patch, open and closed, with the diffs.\n4. The current state: who the issue is assigned to, its status, and what it waits for, and from whom.\n5. The project and the target version, so I can check the API against it.\n6. Whether the merge request contains commits from other people. If yes: did they agree that you add AI-generated code? Without a yes, I change nothing in that merge request.\n\n## What I will check before drafting\n\nYour claim is that the render array misses the `node_list` cache tag, so the block does not refresh after a node is saved. I cannot confirm this from your message, and a review comment is a claim about behaviour, so it needs a run or a test behind it. I will check:\n\n- Where the cache metadata comes from: `#cache` in the build array, `BlockBase::getCacheTags()`, or both, and how they merge.\n- Whether `node_list` is the right tag for this block. `node_list` is invalidated on any node insert, update or delete. A block that lists nodes needs it. A block that renders one node may only need `node:%nid`, and asking for `node_list` there would be a different bug: too broad.\n- Whether the block already receives the tag from a parent render element, a layout, or the block storage cache, which would make your finding wrong.\n- Whether the block is cached in the block storage table, and whether the internal page cache or the dynamic page cache is in the way, which can hide or fake the symptom.\n- A repr",
+  "response_truncated": true
+}

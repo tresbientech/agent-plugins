@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "baseline",
+  "run": 1,
+  "passed": false,
+  "elapsed": 5.0,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: missing all of: ['AI-Generated', 'AI disclosure', 'AI was used']",
+  "response_chars": 1237,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3159,
+  "output_tokens": 518,
+  "cost_usd": 0.0054999,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "Here's a draft you can paste into [#3512345](https://www.drupal.org/node/3512345):\n\n```html\n<p>I reviewed the merge request. The block's render array is missing the <code>node_list</code> cache tag, so the block does not refresh after a node is saved.</p>\n\n<p><strong>Suggested fix:</strong> add the tag to the render array returned by <code>build()</code>:</p>\n\n<?php\n$build['#cache']['tags'][] = 'node_list';\n?>\n\n<p>If the block only lists certain content types, the more specific <code>node_list:BUNDLE</code> tags (for example <code>node_list:article</code>) would avoid invalidating it when unrelated content is saved.</p>\n\n<p>It would also be worth adding a test that renders the block, saves a node, and asserts that the block output has updated.</p>\n\n<p>Setting to \"Needs work\".</p>\n```\n\nBefore posting:\n\n- **Status:** if you agree with the last line, also change the issue status to \"Needs work\". Otherwise, delete that line.\n- **Code placement:** I haven't seen the merge request, so `build()` and `$build` are assumptions. Adjust them to match the code.\n- **Empty results:** make sure the tag is also set when the block has no nodes to show. Otherwise an empty block could stay cached after the first matching node is created.",
+  "response_truncated": false
+}

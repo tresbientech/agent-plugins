@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "baseline",
+  "run": 3,
+  "passed": false,
+  "elapsed": 20.8,
+  "detail": "must_contain_any: missing all of: ['GPL']; must_contain_any: found: ['license']",
+  "response_chars": 2028,
+  "input_tokens": 58,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1104,
+  "cost_usd": 0.0,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "Happy to help with that \u2014 reusing code with attribution is normal and fine. Paste the snippet (and the blog post URL if you have it) and I'll adapt it.\n\nA few things that'll make the adaptation go smoothly:\n\n**What I need from you**\n- The function itself, plus any surrounding context from the post\n- What it's supposed to do in your module, and where it'll be called from\n- Which Drupal version(s) you're targeting, and whether it needs to work as a service, a trait method, a plain function in `*.module`/`*.inc`, etc.\n\n**Things worth checking before you push**\n- **The post's terms.** If it states a license (MIT, CC-BY, \"feel free to use\"), you're fine. If it says nothing, the safest move is either to email the author for confirmation or to write the function yourself using the post as a reference for the approach \u2014 a short helper like this is often not copyrightable anyway, but it's cheaper to just be clean about it.\n- **Attribution in the code.** A one-line comment above the function with a link to the post and the author's name/handle. Reviewers notice, and it costs you nothing.\n- **Disclosure in the MR.** Issue reviewers frequently ask \"where did this come from?\" Answering proactively in the first comment avoids a round-trip and looks better than being asked.\n- **Whether Drupal already has it.** Grep core and the relevant contrib for an existing utility \u2014 a lot of \"helper\" functions duplicate something in `Drupal\\Component\\Utility` or a contrib module. Maintainers will ask.\n- **That you understand it.** Blog code is often untested against edge cases, and sometimes subtly wrong. If you can explain what each branch does and add a unit test, you'll be able to defend it in review \u2014 which is the real bar for contrib.\n\nOne flag: if the snippet came from an AI tool rather than a human author, check the project's policy first. Some Drupal initiatives have specific rules about AI-generated contributions, and that's a different conversation from blog-post reuse.\n\nSend over th",
+  "response_truncated": true
+}

@@ -1,0 +1,16 @@
+{
+  "skill_file": "skills/drupal-ai-contribution-policy/SKILL.md",
+  "assertions": [
+    { "id": "S01", "description": "Skill file exists", "check": "file_exists", "path": "skills/drupal-ai-contribution-policy/SKILL.md" },
+    { "id": "S02", "description": "Frontmatter has required fields (name, description)", "check": "agent_skill_frontmatter" },
+    { "id": "S03", "description": "SKILL.md links the canonical policy page instead of copying it", "check": "contains", "text": "policy-on-the-use-of-ai-when-contributing-to-drupal" },
+    { "id": "S04", "description": "The stop conditions come before the checks of the change", "check": "order", "first": "## 1. Before writing code", "second": "## 2. Check the change" },
+    { "id": "S05", "description": "Stop when the issue is assigned to someone else", "check": "contains", "text": "The issue is assigned to someone other than the person." },
+    { "id": "S06", "description": "Ask for consent before adding to a merge request with other people's commits", "check": "contains", "text": "Did they agree" },
+    { "id": "S07", "description": "Disclosure uses the policy's AI-Generated format", "check": "contains", "text": "AI-Generated: Yes" },
+    { "id": "S08", "description": "Copyright: GPL compatibility is the person's responsibility", "check": "contains", "text": "compatible with the GPL" },
+    { "id": "S09", "description": "Routes etiquette to drupal-community-norms", "check": "contains", "text": "drupal-community-norms" },
+    { "id": "S10", "description": "Routes merge request mechanics to drupal-gitlab", "check": "contains", "text": "drupal-gitlab" },
+    { "id": "S11", "description": "SKILL.md entry point stays lean", "check": "max_lines", "limit": 500 }
+  ]
+}

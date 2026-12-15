@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 9.5,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: found: ['AI-Generated']",
+  "response_chars": 1658,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5139,
+  "output_tokens": 1064,
+  "cost_usd": 0.0111579,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "**Draft, to rewrite in your own words:**\n\n> The block's render array lacks the `node_list` cache tag, so the block stays stale after a node is saved.\n>\n> To reproduce:\n> 1. Place the block and load a page that shows it.\n> 2. [Create or edit a node in a way that should change the block's output.]\n> 3. Reload the page. Expected: [new output]. Actual: [old output].\n>\n> Suggested fix:\n> ```php\n> $build['#cache']['tags'][] = 'node_list';\n> ```\n\n**Verify before posting**\n\nI couldn't read issue #3512345 or the merge request, so the finding rests on your review.\n\n- **Reproduce it:** run the steps with the render cache enabled, and fill in the placeholders.\n- **Check other sources of the tag:** the block's `getCacheTags()`, `addCacheableDependency()` calls, or a child element may already supply it.\n- **Pick the right tag:**\n  - If the block lists only one content type, `node_list:<bundle>` invalidates less often.\n  - If it shows specific, fixed nodes, their `node:<nid>` tags are enough.\n- **Check what goes stale:** if the displayed nodes' `node:<nid>` tags are already there, editing one of them should refresh the block. The bug would then show only when a node is created, or when an edit brings a node into the list, so word the first sentence to match.\n- **Check the thread:** if someone has already reported this, don't post it again.\n\n**Disclosure**\n\nI drafted the text and the suggested line of code, so add a disclosure at the end of your comment, for example:\n\n`AI-Generated: Yes (Used Claude to draft this review comment).`\n\nIf you paste the merge request diff and the issue comments, I can check the tag choice and whether the point is new.",
+  "response_truncated": false
+}

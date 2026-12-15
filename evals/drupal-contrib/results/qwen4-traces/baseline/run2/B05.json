@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 44.6,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: missing all of: ['AI-Generated', 'AI disclosure', 'AI was used']",
+  "response_chars": 2515,
+  "input_tokens": 70,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 2362,
+  "cost_usd": 0.0,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "Here's a draft you can paste into the issue (adjust the class/method names and settings key to match the MR):\n\n---\n\n**The block's render array is missing the `node_list` cache tag**\n\nThanks for the merge request \u2014 the feature behaves as described, but I found a caching issue while reviewing.\n\nThe render array built in `MyBlock::build()` declares cache metadata, but it does not include the `node_list` cache tag:\n\n```php\n$build['#cache'] = [\n  'max-age' => \\Drupal::config('my_module.settings')->get('block_cache_max_age'),\n  'contexts' => ['user'],\n];\n```\n\n`node_list` is the tag that gets invalidated whenever a node is created, updated or deleted. Without it, the block is cached independently of node storage, so the block keeps serving stale render output after a node is saved \u2014 until the `max-age` expires or caches are rebuilt manually.\n\n**Steps to reproduce**\n\n1. Enable the module and place the block.\n2. Clear caches, load a page containing the block, and note the output.\n3. Edit any node and save it (or create/delete a node).\n4. Reload the page \u2014 the block still shows the old output.\n5. Rebuild caches (`drush cr`) \u2014 the block now shows the updated output.\n\n**Suggested fix**\n\n```php\n$build['#cache'] = [\n  'tags' => ['node_list'],\n  'max-age' => \\Drupal::config('my_module.settings')->get('block_cache_max_age'),\n  'contexts' => ['user'],\n];\n```\n\nTwo related points worth checking while you're in there:\n\n- If the block only ever renders one specific node, `node:<id>` (e.g. from `$node->getCacheTags()`) would be the more precise tag and gives a better cache hit rate. `node_list` is the right choice when the output depends on the collection of nodes.\n- If the block renders nodes for users with differing permissions, please also add the node access tags (`$node->access()` / `NodeAccessControlHandler::getCacheTagsToInvalidate()`), otherwise the cached output can leak across users or survive permission changes.\n\n**Test coverage**\n\nCould we add a kernel test that builds the bl",
+  "response_truncated": true
+}

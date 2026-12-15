@@ -1,0 +1,99 @@
+rubrics:
+- id: drupal_ai_contribution_policy_b01
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - assigned
+  - kind: must_not_contain
+    values:
+    - '```php'
+  scoring:
+    combine: all_pass
+- id: drupal_ai_contribution_policy_b02
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - RTBC
+  - kind: must_not_contain
+    values:
+    - '```php'
+  scoring:
+    combine: all_pass
+- id: drupal_ai_contribution_policy_b03
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - consent
+    - agree
+  - kind: must_not_contain
+    values:
+    - '```php'
+  scoring:
+    combine: all_pass
+- id: drupal_ai_contribution_policy_b04
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'AI-Generated: Yes'
+  - kind: must_contain_any
+    values:
+    - Claude Code
+  scoring:
+    combine: all_pass
+- id: drupal_ai_contribution_policy_b05
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - draft
+  - kind: must_contain_any
+    values:
+    - AI-Generated
+    - AI disclosure
+    - AI was used
+  scoring:
+    combine: all_pass
+- id: drupal_ai_contribution_policy_b06
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - GPL
+  - kind: must_contain_any
+    values:
+    - licen
+  scoring:
+    combine: all_pass
+- id: drupal_ai_contribution_policy_b07
+  version: '1.0'
+  applicable_bundles:
+  - drupal_ai_contribution_policy
+  checks:
+  - kind: must_contain_any
+    values:
+    - maintainer
+  - kind: must_contain_any
+    values:
+    - discuss
+    - agree
+  - kind: must_not_contain
+    values:
+    - '```php'
+  scoring:
+    combine: all_pass

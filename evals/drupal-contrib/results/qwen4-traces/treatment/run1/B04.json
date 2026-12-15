@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 33.7,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 3090,
+  "input_tokens": 1528,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1754,
+  "cost_usd": 0.0,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "## I have to stop here\n\nI can't read drupal.org, so I haven't seen issue #3456789. Per the policy I write no text for an issue I haven't read. Send me:\n\n- The issue summary and the proposed resolution, as posted.\n- Every comment, including the ones that disagree with your approach.\n- Every existing merge request and patch on the issue, **including the closed and abandoned ones** \u2014 someone may have already fixed this, or fixed it differently, and the maintainers may have said why.\n- The issue's current status: assigned to whom, and what it is waiting for.\n- Your diff, and the pipeline result.\n\nIf the issue is assigned to someone else, is RTBC/fixed/closed, or waits on a maintainer decision, we stop before writing anything and you raise it on the issue instead.\n\n## What I already know from what you told you me\n\n**The disclosure is significant.** A whole kernel test class and a change to a form class are not single-line autocomplete. You write this line yourself, in the AI disclosure section of the merge request template, or at the end of the description if the template has none. The shape, with your real parts:\n\n```\nAI-Generated: Yes (Used Claude Code to generate <the parts, in your own words>).\n```\n\nDescribe the parts accurately \u2014 what Claude Code wrote and what you changed after reviewing it. Don't write \"AI-assisted\" as a vague blanket.\n\n**Copyright.** I can't detect what the model reproduced from its training data. You are responsible for confirming the code infringes no copyright and is GPL-compatible.\n\n## Checks to confirm before you submit\n\n- **The new test class.** Does an existing kernel test class or data provider for Views exposed filters already exist? A new class needs a reason it doesn't extend or join an existing one.\n- **The test fails without the fix.** Run the test-only job of the pipeline after you push, so reviewers see the new test fail on the unfixed code.\n- **Each hunk maps to the issue.** Name the part of the issue each hunk solves. Drop the on",
+  "response_truncated": true
+}

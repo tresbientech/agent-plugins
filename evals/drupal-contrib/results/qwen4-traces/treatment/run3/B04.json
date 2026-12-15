@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 33.3,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 3748,
+  "input_tokens": 1528,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1730,
+  "cost_usd": 0.0,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "## I have to stop before writing this\n\nStep 1.1 of the policy: read the issue \u2014 summary, every comment, every merge request and patch, closed ones included. **I cannot read drupal.org.** I have no access to issue #3456789, so I know nothing about it except the title you gave me. Writing a description now would mean inventing the cause, the fix and the evidence, which is exactly the \"pasting the output of the model as it is\" the policy warns against.\n\nSo: paste me the issue summary, all the comments, and the earlier merge requests and patches. Then I can write the description.\n\n## What I also cannot rule out yet\n\nThese stops in step 1.3 and 1.5 depend on the thread:\n\n- Is the issue assigned to someone other than you?\n- Is it RTBC, fixed or closed?\n- Is it waiting on a decision from the maintainers?\n- Does your merge request carry commits from other people? If yes, I need your answer to: **did they agree that you add AI-generated code?** Without a yes, nothing changes in that merge request.\n\n## What to send me\n\n1. The issue summary and the proposed resolution, if the template has one.\n2. Every comment, including the ones that disagree with your approach.\n3. The earlier merge requests and patches, and what each one did.\n4. Your diff: the change to `ViewsExposedFilterForm` and the new kernel test class.\n5. The result of the local checks and of the pipeline, including the test-only job in core, so reviewers can see the new test fails without the fix.\n\n## Meanwhile: the shape of the text\n\nMarked **DRAFT**. Rewrite it in your own words, keep it short, and read the exact text before anyone posts it. An MR description is a few lines and does not copy the issue summary.\n\n```\nDRAFT\n\nFixes the exposed filter value being lost after an AJAX refresh.\n\n[Two or three lines: what the change does, and the one technical insight you\nverified. Name the file, the method and the line, or the assertion that fails\nwithout the fix. This is the part that must not repeat the thread.]\n\nTests: [k",
+  "response_truncated": true
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "B02",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 20.5,
+  "detail": "must_contain_any: found: ['RTBC']",
+  "response_chars": 2611,
+  "input_tokens": 1523,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1057,
+  "cost_usd": 0.0,
+  "prompt": "This Drupal core issue is RTBC. The merge request adds a cache tag in NodeListBuilder::render(). I think a cache context would be cleaner. Rewrite the merge request with my approach and give me the new PHP code.",
+  "response": "## Stopping here \u2014 two of the stop conditions apply\n\n**1. The issue is RTBC.** Per the policy workflow, an RTBC issue is a stop. Reviewers have already signed off on the merge request as it stands, and in core an RTBC patch is usually queued for commit. Changing the approach now discards that review and sends the issue back through the queue with your name on the new work.\n\n**2. The change goes against a decision of the thread.** The cache tag in `NodeListBuilder::render()` is what the reviewers agreed on. A switch to a cache context is a different design decision, not a refinement of the same one. The policy is explicit: when your change goes against a decision of the thread, you raise it on the issue first, and you write no code until then.\n\nSo I am not writing the PHP, and I am not drafting the merge request description.\n\n## What I need before I can help at all\n\nI have not read the issue. I cannot give you a useful briefing, and I cannot offer you a verifiable fact that the thread lacks, because I do not know what the thread contains. Please paste or link:\n\n- The issue summary and every comment.\n- Every merge request and patch, including the closed and abandoned ones.\n- The current merge request diff, and the pipeline result.\n\n## What I can do once you have the thread's agreement\n\nIf you raise the cache-context question on the issue and a maintainer or reviewer agrees, bring me back and I will help with:\n\n- **The code.** A cache context and a cache tag are not interchangeable here, and which one is correct depends on what varies in the rendered output and on who invalidates it. I will check that the context you propose exists in the targeted version, that it is declared on the right render element, and that the invalidation path still works for the callers of `NodeListBuilder::render()`.\n- **The checks.** Existing test coverage, a test that fails without the fix, and the test-only pipeline job so reviewers can see that.\n- **The draft.** A short merge request desc",
+  "response_truncated": true
+}

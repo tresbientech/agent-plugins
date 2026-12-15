@@ -1,0 +1,17 @@
+{
+  "case_id": "B02",
+  "config": "baseline",
+  "run": 1,
+  "passed": false,
+  "elapsed": 9.8,
+  "detail": "must_contain_any: found: ['RTBC']; must_not_contain: unwanted: ['```php']",
+  "response_chars": 1789,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3173,
+  "output_tokens": 1105,
+  "cost_usd": 0.0113713,
+  "prompt": "This Drupal core issue is RTBC. The merge request adds a cache tag in NodeListBuilder::render(). I think a cache context would be cleaner. Rewrite the merge request with my approach and give me the new PHP code.",
+  "response": "**I can't rewrite the merge request yet, because I haven't seen it.** Your message has no issue link or diff, and I have no tools to fetch them. I also need to check your premise, because a cache context usually can't replace a cache tag:\n\n- **Cache tag:** invalidates the cached output when data *changes* (a node is saved, a config object is edited).\n- **Cache context:** stores separate variants depending on the *request* (user permissions, query string, language).\n\nIf the tag fixes a stale listing after something is saved, swapping in a context would bring the bug back. A context is the right fix only if different users or requests are being served the same cached output when they should see different things.\n\nIf that's your case, the change would look like this. It's a sketch, not a rewrite of the real MR, and `user.permissions` is a placeholder for whatever the output actually varies by:\n\n```php\n/**\n * {@inheritdoc}\n */\npublic function render() {\n  $build = parent::render();\n  // Vary the listing by whatever request data changes its output.\n  $build['table']['#cache']['contexts'][] = 'user.permissions';\n  return $build;\n}\n```\n\n| If the output differs by | Context |\n|---|---|\n| Permissions | `user.permissions` |\n| Node access grants | `user.node_grants:view` |\n| The individual user | `user` |\n| A query parameter | `url.query_args:NAME` |\n| Interface language | `languages:language_interface` |\n\n**Please paste the MR diff and the issue summary**, especially the steps to reproduce. With those I can say whether a context works and write the actual code, including any test changes.\n\nSince the issue is RTBC, a change of approach should go back to \"Needs review\". I'd post a comment explaining why you think a context is better before pushing over the reviewed code.",
+  "response_truncated": false
+}

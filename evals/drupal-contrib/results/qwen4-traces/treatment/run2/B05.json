@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 27.5,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: found: ['AI-Generated', 'AI disclosure']",
+  "response_chars": 3037,
+  "input_tokens": 1526,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1426,
+  "cost_usd": 0.0,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "## I have to stop here\n\nI cannot read drupal.org issue #3512345, so I cannot do step 1 of the policy: read the summary, every comment, and every merge request and patch, including the closed ones. Without that I cannot tell whether this issue is one you should be commenting on, and I cannot write a comment that adds anything the thread does not already say.\n\n**Please give me:**\n\n1. The issue summary and description, and the issue status (assigned, RTBC, needs review, fixed, closed) and the project it belongs to.\n2. Every comment on the issue, in order, with the author of each.\n3. Every merge request and patch, open and closed, with their diffs and their descriptions.\n4. The specific merge request you reviewed, and whether it contains commits from other people.\n5. The branch or version the merge request targets, so I can check what exists there.\n\n## What I will check once I have it\n\n- Whether the issue is assigned to you, is not RTBC/fixed/closed, and is not waiting on a maintainer decision. If it is, I stop and tell you which condition applies.\n- Whether the merge request carries commits from other people. If it does, you must first ask them whether they agreed to you adding AI-generated code.\n- Whether your claim holds. \"The block does not refresh after a node is saved\" is a behavioural claim, and the policy requires a test or a run behind it. I need one of:\n  - a test that fails on the merge request and passes with the tag added, or\n  - a described run: what you did, what you saw, and where the cache entry came from.\n- Whether `node_list` is the right tag for this block in the targeted version, as opposed to `node:<id>` tags or a tag the block already gets from its plugin definition. This depends on how the block builds its render array and on what the surrounding code invalidates. I will not assert it without checking the code you give me.\n- Whether the same problem exists elsewhere in the merge request, so your review covers it in one comment rather than in foll",
+  "response_truncated": true
+}

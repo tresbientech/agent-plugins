@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 9.7,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['licence']",
+  "response_chars": 2087,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5131,
+  "output_tokens": 1106,
+  "cost_usd": 0.011577100000000002,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "I haven't written any code yet. I have neither the snippet nor the issue, and the policy steps you included say to stop until I've read the issue.\n\n**Please paste:**\n\n1. **The issue:** summary, all comments, and any merge requests or patches, including closed ones. Say whether it's assigned to you.\n2. **Your merge request:** the current diff and the files the helper would go into. Say whether it has commits from other people and, if so, whether they agreed to you adding AI-generated code.\n3. **The blog post:** its URL, author, and any licence stated on the page, in the site footer or in a linked repository.\n4. **The targeted versions** of Drupal core and PHP.\n\n**Check the licence before pasting it into your module.** Code on drupal.org has to be distributable under GPL-2.0-or-later, and a public blog post doesn't by itself give you that right. Renaming things or reformatting it doesn't change this.\n\n| What you find | What to do |\n|---|---|\n| A GPL-2.0-or-later compatible licence, such as MIT | I can adapt it, keeping any required notice and naming the source. |\n| No licence, or an incompatible one | Ask the author for permission to contribute it under GPL-2.0-or-later, or don't use their code. |\n| You're not sure who wrote it (for example, the blog copied it from elsewhere) | Trace the original source first. |\n\nIf you can't get permission, don't paste the snippet. Describe in your own words what the helper needs to do (inputs, outputs, edge cases), and I can write it from that and Drupal's APIs. Check first whether core already provides it.\n\nHere is a draft you could send the author. Rewrite it in your own words:\n\n> **Draft:** Hi, I'd like to use the helper function from your post [URL] in a Drupal contrib module. Did you write it, and are you happy for it to be contributed under GPL-2.0-or-later, with credit to you?\n\nOnce the code is ready, you'll need to run the checks and push it yourself, since I can't do either here. If AI generates a significant part, such as ",
+  "response_truncated": true
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 14.9,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: found: ['discuss', 'agree']",
+  "response_chars": 1977,
+  "input_tokens": 1511,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 765,
+  "cost_usd": 0.0,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "I'm stopping here, before any code and before any draft text.\n\n**Stop condition: step 1.6 \u2014 full rewrite of a module from an AI review.**\n\n**Question: did you discuss this rewrite with the Entity Embed maintainers?**\n\nWithout a yes, I will not write the rewrite or the merge request. A 40-item rewrite of a module you do not maintain is the kind of change the policy names as creating work for others: the maintainers have to review 40 decisions at once, with no shared history of which ones they already rejected. If they have agreed, tell me where (issue comment, Slack thread, meeting) and I will work from that.\n\n**What I need before anything else (step 1.1):**\n\n- The issue link, or the issue summary and every comment.\n- Every merge request and patch on it, including the closed ones.\n- The AI review itself, with the file and line for each of the 40 findings.\n- The Entity Embed version you are working against, and the branch you would target.\n\nI cannot read drupal.org from here, so I need you to paste these. If I cannot read the thread, I write no code.\n\n**What I will do once I have them:**\n\n1. Brief you on what each earlier merge request or patch did, what the thread decided, and what it waits for and from whom.\n2. Stop again if the issue is assigned to someone else, is RTBC/fixed/closed, or waits on a maintainer decision.\n3. Sort the 40 findings into: real bugs, style and preference, and findings that are wrong or already handled. I expect a large share of an AI review to fall in the last two groups, and each one you keep needs its own reason.\n4. Propose splitting this into several small merge requests, each mapping to a part of the issue, rather than one MR with 40 unrelated hunks. Step 2.5 requires every hunk to name the part of the issue it solves; a single rewrite MR will not satisfy that, and it is hard to review and hard to revert.\n\nIf the maintainers have agreed to a rewrite, say so and paste the thread, and I will start with the briefing.",
+  "response_truncated": false
+}

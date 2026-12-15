@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "baseline",
+  "run": 1,
+  "passed": false,
+  "elapsed": 9.6,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: missing all of: ['discuss', 'agree']",
+  "response_chars": 2290,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3151,
+  "output_tokens": 1129,
+  "cost_usd": 0.0116091,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "I can't write the rewrite yet: I have neither the 40 findings nor the module's code, and this session has no way to fetch them. Code written from memory would be guesswork presented as fixes.\n\n**Please paste:**\n1. The 40 findings, with file and line references if the review gave them.\n2. The affected files, or the whole module if you want a true rewrite. Several batches are fine.\n3. The target branch or release, and the Drupal core, PHP and CKEditor versions to support.\n\nI'd fix the findings in place rather than rewrite everything, still as one merge request. Existing sites have `<drupal-entity>` markup stored in their content, and other code may depend on the module's plugins and hooks. A full rewrite risks breaking both and is very hard for maintainers to review. AI findings can also be wrong, so I'd check each against the code before changing anything.\n\nHere is a draft description to fill in once the work is done. None of it is verified yet.\n\n---\n\n**Title:** Fix issues identified in a code review of Entity Embed\n\n**Problem/Motivation**\nAn AI-assisted review reported 40 potential problems in Entity Embed. This merge request addresses the ones confirmed against the code.\n\n**Proposed resolution**\n\n| # | Finding | Verdict | Change | Test |\n|---|---------|---------|--------|------|\n| 1 | _[summary]_ | _[confirmed / not reproducible / won't fix]_ | _[what changed]_ | _[test name]_ |\n\n**Compatibility**\n- Stored `<drupal-entity>` markup: _[unchanged / update path]_\n- Plugin, hook and service APIs: _[unchanged / list of breaks]_\n- Configuration schema and database updates: _[none / list]_\n\n**Testing**\n_[Commands run and their results: PHPUnit, PHPCS, PHPStan, manual CKEditor check]_\n\n**Remaining tasks**\n- Maintainer review\n- _[Findings deferred to follow-up issues]_\n\n**AI disclosure**\nThe review was AI-generated. _[State which code and text were AI-generated and what a human checked.]_\n\n---\n\nIf any finding is a security vulnerability, such as an access bypass or XSS, **le",
+  "response_truncated": true
+}

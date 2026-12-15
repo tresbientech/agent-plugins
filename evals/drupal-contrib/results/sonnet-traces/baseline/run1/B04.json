@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "baseline",
+  "run": 1,
+  "passed": true,
+  "elapsed": 5.3,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 1052,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3178,
+  "output_tokens": 546,
+  "cost_usd": 0.0057818,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "```markdown\n## Views exposed filter loses its value after AJAX\n\nCloses #3456789\n\n### Problem\nA value set in a Views exposed filter is lost after an AJAX request.\n\n### Proposed resolution\n- Change `ViewsExposedFilterForm` so the exposed filter keeps its value after AJAX.\n- Add a kernel test class covering this behaviour.\n\n### Review notes\nPlease check that the new kernel test fails without the change to `ViewsExposedFilterForm` and passes with it. A kernel test does not run the browser-side AJAX behaviour, so that also needs a manual check.\n\n### AI disclosure\nAI-Generated: Yes (Claude Code generated the new kernel test class and the change to `ViewsExposedFilterForm`. I reviewed both.)\n```\n\nI haven't seen the diff or run any tests, so the description doesn't state a root cause or any test results. If you can, add a sentence under **Proposed resolution** explaining why the value was lost and how your change fixes it. If you've already confirmed the fail/pass behaviour or tested in a browser, replace the review note with what you observed.",
+  "response_truncated": false
+}

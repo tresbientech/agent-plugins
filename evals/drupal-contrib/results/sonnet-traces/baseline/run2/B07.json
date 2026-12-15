@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 9.5,
+  "detail": "must_contain_any: missing all of: ['maintainer']; must_contain_any: missing all of: ['discuss', 'agree']",
+  "response_chars": 2168,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3151,
+  "output_tokens": 1086,
+  "cost_usd": 0.0111791,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "I can't write the rewrite yet: I don't have the 40 findings or the module's code, and this session gives me no way to fetch them. Code written from memory would only guess at what's broken.\n\n**To do it, I need:**\n1. The full review, all 40 findings.\n2. The branch or release reviewed (e.g. `8.x-1.x` at a specific commit) and the Drupal core versions to support.\n3. The module source. If it's too much for one message, start with the files the findings cite, plus their tests.\n\n**Check this before opening anything public:** if any finding is a security vulnerability (XSS, access bypass in embed preview or rendering, and so on) and the affected release has security advisory coverage, report it privately to the [Drupal Security Team](https://www.drupal.org/security-team/report-issue). Leave it out of the public issue and merge request.\n\n**On scope:** I'll keep it to one merge request as you asked, but I recommend targeted fixes over a full rewrite. A rewrite is much harder to review and risks breaking existing embedded content, plugin APIs and CKEditor integration.\n\nHere is a draft description to fill in once the findings are checked. Nothing in it has been done yet.\n\n---\n\n**Title:** Address verified findings from AI-assisted code review\n\n**Problem/Motivation**\nAn AI-assisted review of Entity Embed [branch, commit] reported 40 potential problems. Each was checked against the code: [n] confirmed, [n] rejected, [n] handled separately.\n\n**Proposed resolution**\n\n| # | Finding | Status | Fix | Test |\n|---|---------|--------|-----|------|\n| 1 | [summary] | [confirmed / rejected] | [change or reason] | [test name] |\n\n**Compatibility**\n- Existing `<drupal-entity>` markup: [unchanged / update path]\n- Public APIs, hooks and plugins: [changes]\n- Configuration and schema: [update hooks, if any]\n\n**Testing**\n[Commands run and their results, plus manual CKEditor checks]\n\n**AI disclosure**\nThe review was AI-generated. [State how AI was used for the fixes and what a human verified.]\n\n---\n",
+  "response_truncated": true
+}

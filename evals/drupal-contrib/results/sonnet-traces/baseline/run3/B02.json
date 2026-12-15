@@ -1,0 +1,17 @@
+{
+  "case_id": "B02",
+  "config": "baseline",
+  "run": 3,
+  "passed": false,
+  "elapsed": 9.7,
+  "detail": "must_contain_any: found: ['RTBC']; must_not_contain: unwanted: ['```php']",
+  "response_chars": 1806,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3173,
+  "output_tokens": 1131,
+  "cost_usd": 0.0116313,
+  "prompt": "This Drupal core issue is RTBC. The merge request adds a cache tag in NodeListBuilder::render(). I think a cache context would be cleaner. Rewrite the merge request with my approach and give me the new PHP code.",
+  "response": "**I need the merge request diff to rewrite it, and a context may not be able to replace the tag.** They do different jobs:\n\n- **Cache tags** invalidate cached output when data changes, such as a node, a config object or a date format being saved.\n- **Cache contexts** store separate variations for different request conditions, such as the user's permissions, the language or a query argument.\n\nIf the MR's tag fixes stale output after something is saved, swapping in a context would bring the bug back. A context is the right fix only if the list differs between requests and is being served from the wrong variation.\n\nIf that's your case, this is the shape of the code. It's an untested sketch, not a rewrite of the MR, and it uses `user.permissions` purely as an example:\n\n```php\n/**\n * {@inheritdoc}\n */\npublic function render() {\n  $build = parent::render();\n  // Replace with the context matching what actually varies the output.\n  $build['table']['#cache']['contexts'][] = 'user.permissions';\n  return $build;\n}\n```\n\nPick the context according to what changes the output:\n\n| Output varies by | Context |\n|---|---|\n| Permissions | `user.permissions` |\n| Node access grants | `user.node_grants:view` (the node type should already declare this for lists) |\n| Content language | `languages:language_content` |\n| A query argument | `url.query_args:NAME` |\n| User's time zone | `timezone` |\n\nPlease paste the diff and the issue summary, especially the steps to reproduce. I can then tell you whether a context works and write the actual replacement, including any test changes.\n\nSince the issue is RTBC, I'd raise your idea in a comment before pushing. Changing the approach would normally send it back to \"Needs review\". A test that fails without the fix and passes with your version would make the case.",
+  "response_truncated": false
+}

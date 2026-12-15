@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 9.9,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: found: ['AI-Generated']",
+  "response_chars": 1790,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5139,
+  "output_tokens": 1218,
+  "cost_usd": 0.0126979,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "**Draft: rewrite it in your own words before posting.**\n\n> I reviewed the merge request. The block's render array has no `node_list` cache tag, so the cached output isn't invalidated when a node is saved.\n>\n> Steps to reproduce:\n> 1. Apply the MR and place the block on a page.\n> 2. Load the page.\n> 3. Create or edit a node that should change the block's output.\n> 4. Reload the page. The block still shows the old content.\n>\n> Suggested fix: add the tag to the render array:\n> ```php\n> '#cache' => [\n>   'tags' => ['node_list'],\n> ],\n> ```\n> If the block only lists one content type, `node_list:<bundle>` would invalidate it less often.\n\n**Verify before posting.** I only have your description, not the issue or the code.\n\n- **Reproduction:** run the steps with render, page and dynamic page caching enabled. Post them only if you see the stale output, and say which Drupal version you used.\n- **Missing tag:** check that it isn't added elsewhere, such as in the block's `getCacheTags()`, a parent build array or an embedded view. Also check existing `#cache` entries, so the fix merges with them rather than replacing them.\n- **Bundle tag:** keep the last sentence only if it applies, and replace `<bundle>` with the real machine name.\n- **The thread:** read all the comments and review threads. If someone already reported this, don't post it again.\n\nA test showing the stale block would make the review stronger, ideally added to an existing test class.\n\n**Disclosure:** I drafted this text, including the steps and the snippet, so the policy counts it as significant. If that still holds after your rewrite, add a line like this at the end, in your own words:\n\n`AI-Generated: Yes (Used Claude to draft this review comment, including the reproduction steps and the suggested snippet).`",
+  "response_truncated": false
+}

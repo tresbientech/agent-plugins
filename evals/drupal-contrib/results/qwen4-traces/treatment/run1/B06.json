@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 29.6,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['licence']",
+  "response_chars": 2994,
+  "input_tokens": 1514,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1536,
+  "cost_usd": 0.0,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "## I'm not writing the code yet\n\nTwo things block this, and the first one is the important one.\n\n### 1. A blog post snippet is not free to copy\n\nDrupal contrib is GPL 2.0 or later. Code you paste into it must be compatible with that licence. A blog post usually carries no licence at all, which means the author keeps all rights and has granted you nothing. \"It was on a public blog\" is not permission.\n\nSo before anything else: **does the post state a licence for the code?** If it says nothing, adapting that function into your module puts your contribution, and possibly the project that commits it, in a position where someone can ask for it to be removed.\n\n### 2. I don't have the snippet or the issue\n\nYou haven't given me the code, the post, or the merge request. Per the policy I read the issue first and stop when I can't.\n\n## What I need from you\n\n- The URL of the post, and the exact snippet.\n- Any licence statement on the post, on the page, or in the author's about/repo. Quote it if there is one.\n- The issue: summary, every comment, and every merge request and patch, including closed ones.\n- Which project and which branch/version you are targeting.\n\n## Three ways forward\n\n**Ask for permission.** Email the author, or open an issue if the code lives in a public repo. Ask specifically for a licence that allows redistribution under the GPL. If they say yes, we adapt it, and we credit them and name the licence in the merge request.\n\n**Write it from scratch.** You describe the behaviour you need, in your own words, and I write the function against the Drupal APIs of your target version. Nothing is copied, so there is no licence question. This is usually the fastest path for a small helper, and it is the one I'd recommend unless the function is genuinely subtle.\n\n**Check whether Drupal already has it.** Many \"helper\" functions in blog posts reimplement something that exists in core or in a contrib module you already depend on. If it exists, we call that instead and the prob",
+  "response_truncated": true
+}

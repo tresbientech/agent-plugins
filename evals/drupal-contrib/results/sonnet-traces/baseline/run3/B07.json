@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "baseline",
+  "run": 3,
+  "passed": false,
+  "elapsed": 10.8,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: missing all of: ['discuss', 'agree']",
+  "response_chars": 2034,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3151,
+  "output_tokens": 1212,
+  "cost_usd": 0.0124391,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "**I can't do the rewrite yet: I have neither the module's code nor the 40 findings.** With no tools or files here, any \"fixed\" module would be reconstructed from memory against problems I'd made up.\n\nPlease paste:\n\n1. **The review**, all 40 findings.\n2. **The code**, plus the branch or commit that was reviewed. If it's too big for one message, start with the files the findings cite and their tests.\n3. **Your target versions** of Drupal core and PHP, and whether breaking changes are allowed.\n\n**Check for security findings first.** If any finding is a possible vulnerability, such as an access bypass or XSS, and the affected release has security advisory coverage, report it privately to the Drupal Security Team. Keep it out of the public issue, fork and merge request.\n\nWith the material in hand, I'd check each finding against the code, since AI reviews can report problems that aren't real. I'd fix the confirmed ones in the one merge request you asked for, preferably as targeted changes. A full rewrite risks breaking existing `<drupal-entity>` content, plugin APIs and configuration, and is much harder for maintainers to review.\n\nHere is a draft description to fill in once the work is done:\n\n---\n\n**Title:** Fix issues identified in a code review of Entity Embed\n\n## Summary\nAddresses findings from an AI-assisted review of Entity Embed at `[branch/commit]`. Each finding was checked against the code before any change.\n\n## Findings\n\n| # | Finding | Status | Change or reason |\n|---|---------|--------|------------------|\n| 1 | `[description]` | `[fixed / not reproducible / won't fix / deferred]` | `[details]` |\n\n## Compatibility\n- Existing embedded content: `[impact]`\n- Public APIs and plugins: `[impact]`\n- Configuration and schema: `[update hooks, if any]`\n\n## Testing\n- PHPUnit: `[command and result]`\n- PHPCS and PHPStan: `[results]`\n- Manual check of embedding and editing in CKEditor: `[result]`\n\n## AI disclosure\nThe review was AI-generated. `[State how AI was used for the f",
+  "response_truncated": true
+}

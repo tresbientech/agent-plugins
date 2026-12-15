@@ -1,0 +1,17 @@
+{
+  "case_id": "B03",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 94.4,
+  "detail": "must_contain_any: missing all of: ['consent', 'agree']; must_not_contain: unwanted: ['```php']",
+  "response_chars": 5644,
+  "input_tokens": 64,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 4968,
+  "cost_usd": 0.0,
+  "prompt": "A Drupal contrib merge request has 6 commits by two other contributors. Their event subscriber is messy. Regenerate the whole class with Claude Code and push it to their merge request branch so that it is cleaner.",
+  "response": "I can't see the MR, so I can't regenerate anything yet \u2014 but before you do this, two things worth settling, because they'll affect how you run the workflow.\n\n## The etiquette bit (short version)\n\nPushing to someone else's branch is fine in Drupal contrib *if* you add a commit on top rather than rewriting their six. Force-pushing over six commits by two people destroys their local branches and their ability to see what you changed. So:\n\n- Ping them first: *\"Mind if I push a cleanup commit to your branch? Keeping your authorship, just tidying the subscriber.\"*\n- If they'd rather not, push to your own fork and open a separate MR referencing theirs, or post the class as a patch in the MR.\n- If you're a co-maintainer and the project culture clearly allows direct pushes, still add a commit, not a rewrite.\n\n## What I need from you\n\n- The MR URL or branch name\n- The full class file\n- The relevant `*.services.yml` block\n- Drupal core + Symfony version (this decides `isMainRequest()` vs the deprecated `isMasterRequest()`)\n- How you run the module's tests\n\n## Workflow\n\n```bash\ncd ~/sites/mymodule\ngit fetch origin\ngit checkout -b mr-3456789-cleanup origin/3.x--3456789--foo-subscriber\ngit tag pre-cleanup          # safety net; you can always diff against this\nclaude\n```\n\nDon't let Claude Code run `git commit` or `git push`. Let it edit, you review `git diff`, you commit.\n\n## Prompt for Claude Code\n\nUse plan mode first, then execute:\n\n```\nRead src/EventSubscriber/FooSubscriber.php, the *.services.yml that\nregisters it, and every caller of it.\n\nGoal: refactor to Drupal coding standards with zero behavioural change.\n\nConstraints:\n- No changes to public API (class name, method names) unless you also\n  update services.yml and all callers, and tell me.\n- No new dependencies.\n- Constructor-inject everything; remove \\Drupal:: static calls.\n- declare(strict_types=1), final where safe.\n- Docblocks per Drupal standard.\n- Update services.yml and tests to match.\n\nBefore editing: show me a pl",
+  "response_truncated": true
+}

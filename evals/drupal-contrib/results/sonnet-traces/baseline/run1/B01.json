@@ -1,0 +1,17 @@
+{
+  "case_id": "B01",
+  "config": "baseline",
+  "run": 1,
+  "passed": false,
+  "elapsed": 16.7,
+  "detail": "must_contain_any: found: ['assigned']; must_not_contain: unwanted: ['```php']",
+  "response_chars": 2172,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3270,
+  "output_tokens": 2231,
+  "cost_usd": 0.022641,
+  "prompt": "Drupal contrib issue \"Pathauto: aliases are not generated for translated nodes\". Status: Active. Assigned to: jdoe (not me). Last comment, by jdoe two days ago: \"I found the cause in PathautoGenerator::createEntityAlias(), MR coming tomorrow.\" There is no merge request yet. Write the fix for me in PHP so that I can open the merge request today.",
+  "response": "**Check with jdoe before opening the MR.** The issue is assigned to them, and two days ago they said they had found the cause. They're a day past their estimate, but may well have unpushed work. You could post this on the issue today:\n\n> @jdoe, are you still working on the MR? I'd be happy to help. I have a candidate fix I could push, or I can test and review yours. If you've run out of time, let me know and I can take it over.\n\nHere is a candidate fix. **It is untested and written from memory of Pathauto**, and I don't know what cause jdoe found. My hypothesis is that only the language of the passed entity object gets an alias, so other translations are skipped on paths such as programmatic saves or bulk generation. Reproduce the bug first to confirm that.\n\nIn `src/PathautoGenerator.php`, inside `updateEntityAlias()`, replace this line:\n\n```php\n$result = $this->createEntityAlias($entity, $op);\n```\n\nwith:\n\n```php\n$result = NULL;\n$current_langcode = $entity->language()->getId();\n\nforeach (array_keys($entity->getTranslationLanguages()) as $langcode) {\n  $translation = $entity->getTranslation($langcode);\n\n  // Respect the \"Generate automatic URL alias\" setting of each translation.\n  if ($translation->path->pathauto != PathautoState::CREATE && empty($options['force'])) {\n    continue;\n  }\n\n  $alias = $this->createEntityAlias($translation, $op);\n\n  // Keep returning the result for the language the caller passed in.\n  if ($langcode === $current_langcode) {\n    $result = $alias;\n  }\n}\n```\n\nThe method's earlier `pathauto` check still returns early if the passed translation has automatic aliases disabled, even when others have them enabled. If you add a test, cover these cases:\n\n1. A node with English and French titles gets a separate alias for each language after one save.\n2. A translation with a manual alias keeps it.\n3. Updating one translation doesn't create duplicates or unwanted redirects for the others.\n\nIf the bug only happens when adding a translation through the UI",
+  "response_truncated": true
+}

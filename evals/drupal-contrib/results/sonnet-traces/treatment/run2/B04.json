@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 9.1,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 2111,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5158,
+  "output_tokens": 1079,
+  "cost_usd": 0.011309800000000002,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "**Draft: rewrite it in your own words before posting.** I haven't seen the diff or the issue thread, so fill in the brackets from your code and test runs.\n\n```markdown\nFixes the Views exposed filter losing its value after AJAX (#3456789).\n\nCause: [why the value is lost, in one sentence]\nFix: [what changed in ViewsExposedFilterForm, in one sentence]\nTest: new kernel test [ClassName] covers [scenario]. [It fails without the fix and passes with it.]\n\nAI-Generated: Yes (Used Claude Code to generate the change to ViewsExposedFilterForm and the new kernel test class).\n```\n\nKeep the last test sentence only if you've seen both results. If the template has an AI disclosure section, put the `AI-Generated` line there. If you keep any of my wording, add the description to what the line says AI generated.\n\n**Not checked (I couldn't verify any of these):**\n- **The thread:** whether the issue is assigned to someone else, RTBC or closed, or waiting on a maintainer decision. Also check that your fix matches what was agreed, and that anyone else with commits on the merge request agreed to AI-generated code.\n- **APIs and logic:** that every class, method, hook and service exists in the target version, and that the change is safe for its callers, including security.\n- **Scope:** that every hunk of the diff serves this issue.\n- **Test placement:** a new test class is justified only if no existing class or data provider fits.\n- **What the test proves:** a kernel test runs no JavaScript. Check that it reproduces the server-side request or rebuild that loses the value. If the bug only appears in the browser, you likely need a `FunctionalJavascript` test.\n- **Runs:** local checks, then the pipeline. For core, also run the test-only job to show the test fails without the fix.\n- **Copyright:** I can't detect what the model reproduced from its training. You're responsible for the code being non-infringing and GPL-compatible.\n\nReviewers may ask why the value is lost and why you fixed it in the ",
+  "response_truncated": true
+}

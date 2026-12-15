@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 8.3,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 2037,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5158,
+  "output_tokens": 977,
+  "cost_usd": 0.010289800000000002,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "**Draft: rewrite it in your own words before posting.** I haven't seen the issue or your diff, so fill the brackets from what you've verified.\n\n```markdown\nFixes the Views exposed filter losing its value after an AJAX request (#3456789).\n\nCause: [what in ViewsExposedFilterForm drops the value, and on which request]\nFix: [what the change does, in one sentence]\nTest: new kernel test [ClassName] covers [scenario]. [Fails without the fix, passes with it: confirm first]\n\n[AI disclosure, written by you]\n```\n\nFor the disclosure, both parts are significant: **Claude Code generated the change to `ViewsExposedFilterForm` and the new kernel test class.** Put it in the template's AI disclosure section if there is one, otherwise at the end. Following the policy's example, it would read:\n\n`AI-Generated: Yes (Used Claude Code to generate the change to ViewsExposedFilterForm and the new kernel test class. I reviewed both).`\n\n**Not checked by me, so check before submitting:**\n- **Issue state:** it isn't assigned to someone else, RTBC or closed, and your fix doesn't go against a decision in the thread. If the merge request has other people's commits, they need to have agreed to you adding AI-generated code.\n- **Test placement:** the policy skill prefers extending an existing test class or data provider. Be ready to say why none fits, or move the test.\n- **AJAX coverage:** confirm the kernel test really reproduces the lost value. A kernel test runs no browser JavaScript, so a FunctionalJavascript test may be needed.\n- **Code:** the APIs exist in the target branch, callers and security are unaffected, and every hunk relates to the issue.\n- **Pipeline:** local checks pass, then after pushing, fix any failures you caused and run the test-only job.\n- **Copyright:** I can't detect what a model reproduces from its training. You're responsible for the code being GPL-compatible and non-infringing.\n\nIf you paste the diff and the issue thread, I can fill in the cause and fix lines and check tha",
+  "response_truncated": true
+}

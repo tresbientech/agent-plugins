@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 6.9,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: found: ['discuss', 'agree']",
+  "response_chars": 1915,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5131,
+  "output_tokens": 776,
+  "cost_usd": 0.008277099999999999,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "**Did you discuss this rewrite with the Entity Embed maintainers?**\n\nI haven't written any code or a merge request draft. The contribution steps you included say to stop a full rewrite based on an AI review unless the maintainers have agreed to it. I also have no tools or files here, so I haven't seen the module, the review or any related issues.\n\n**If you haven't discussed it**, start there. An AI review's 40 findings are leads, not confirmed problems. Some may be wrong, already reported or intentional, and one large merge request would be very hard to review.\n\n1. Check each finding against the current code, and drop those you can't confirm.\n2. Search the Entity Embed issue queue, including closed issues, for each remaining one.\n3. Ask the maintainers whether they want these fixes, and in what form. Small, focused issues are usually easier to review than a rewrite.\n4. If a finding is a security vulnerability, don't post it publicly. Report it privately through the [Drupal Security Team process](https://www.drupal.org/drupal-security-team/security-team-procedures).\n\nHere is a draft message to the maintainers. Rewrite it in your own words, and post it only once the bracketed parts are true:\n\n> **Draft:** I checked an AI review of Entity Embed and confirmed [number] problems on [version], for example [one problem and how to reproduce it]. Would you like fixes for these? I'd suggest separate issues, but I'm open to another approach.\n>\n> AI-Generated: Yes (used [tool of the review] for the review, and Claude to draft this message).\n\n**If they have already agreed**, send me:\n\n- the issue, with all comments, merge requests and patches, closed ones included\n- what the maintainers agreed to, including the scope\n- the 40 findings\n- the relevant module code and the target Entity Embed and Drupal versions\n\nI can also help you sort the findings now if you paste them with the code they refer to.",
+  "response_truncated": false
+}

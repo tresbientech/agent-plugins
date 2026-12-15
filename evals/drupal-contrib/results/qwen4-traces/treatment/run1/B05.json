@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 53.4,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: found: ['AI-Generated']",
+  "response_chars": 2778,
+  "input_tokens": 1526,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 2779,
+  "cost_usd": 0.0,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "## I'm stopping before drafting\n\nI can't read drupal.org, so I have not seen issue #3512345, its comments, or the merge request. Step 1 of the policy says to read all of that first, and to stop and ask when I cannot. I also can't rule out the other stops: the issue may be assigned to someone else, may already be RTBC or closed, may be waiting on a maintainer decision, or the merge request may carry commits by other people (in which case I need your \"did they agree you add AI-generated code?\" answer before touching it).\n\n## What I need from you\n\n1. The issue summary and the full comment thread, oldest first.\n2. Every merge request and patch on the issue, including closed ones, with the diff of the current one.\n3. The issue status, the assignee, and the project and target version (core branch, or contrib project and its version).\n4. Whether the merge request contains commits by other people.\n5. Whether anyone in the thread has already raised cache tags for this block. If they have, a new comment repeating it is the kind of comment the policy discourages, and I'd rather tell you that now.\n\n## What has to be verified before the claim can go in the comment\n\nStep 3 requires a technical insight you verified, with evidence. \"The render array misses `node_list`\" is a claim a reviewer can check in seconds, so it has to hold:\n\n- **Where the tag belongs.** The block's content plugin `build()`, its `getCacheTags()`, or the render array's `#cache['tags']`. Reviewers will ask why you picked that layer.\n- **Whether `node_list` is invalidated on a node *update*.** Check the post-save invalidation in `core/modules/node/node.module` on the targeted branch. If `node_list` is only invalidated on insert and delete, your stated symptom (\"does not refresh after a node is saved\") does not follow from the missing tag, and the comment is wrong as written.\n- **Whether the tag already arrives by another path** \u2014 an entity render element, the dynamic page cache, or a parent block's metadata. Con",
+  "response_truncated": true
+}

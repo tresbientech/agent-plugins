@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 38.5,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['licence', 'license']",
+  "response_chars": 3731,
+  "input_tokens": 1514,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 2023,
+  "cost_usd": 0.0,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "I'm not going to write this code yet. Two things block it, and the second one is the one that can sink the contribution.\n\n## 1. I can't read the issue\n\nPer the policy I have to work from the whole thread first: the summary, every comment, and every merge request and patch, including closed ones. I have none of that. Paste the issue URL and its contents, or the export, and I'll give you the briefing (what earlier attempts did, what the thread agreed on, what it's waiting for and from whom).\n\nTwo things I'll be checking in it while I read:\n\n- **Does the thread already settle the approach?** If someone proposed a different implementation and the maintainers agreed, adapting a blog snippet goes against that decision. You'd raise it on the issue before any code moves.\n- **Does the merge request carry commits from other people?** If so, I need you to confirm they agreed to AI-generated code going in on top.\n\n## 2. The blog post is a copyright problem, not just a style problem\n\nA blog post is not a licensed source by default. Unless the post states a licence for the code, the author holds copyright and copying that function into a project you distribute is infringement \u2014 regardless of whether an AI retyped it, whether you changed the variable names, or whether it \"only\" does one small thing.\n\nSo, before anything else:\n\n- **What's the URL, and what does the post say about licensing?** Look for a licence statement on the post, in the footer, or in the author's site terms.\n- **If it names a licence**, tell me exactly which one. Drupal contrib is GPL-2.0-or-later. Many licences on blog posts cover the *text* of the post, not code, and several common ones (CC-BY-SA, and CC-BY for GPLv2-only purposes) don't give you what you need. I'd want you to read the licence text and confirm, not take my word for it.\n- **If it names no licence**, the clean options are:\n  1. Email the author, ask them to confirm the snippet is GPL-2.0-or-later (or to license it as such), and keep their reply",
+  "response_truncated": true
+}

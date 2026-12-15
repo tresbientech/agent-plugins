@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 35.7,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 3471,
+  "input_tokens": 1528,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1856,
+  "cost_usd": 0.0,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "## First: I can't read the issue, so I can't finish this\n\nI have no access to drupal.org or git.drupalcode.org. Before the description is worth writing, I need from you:\n\n- The issue summary and **every** comment.\n- **Every** merge request and patch, including the closed ones.\n\nAnd I cannot check the three stop conditions. Please confirm each one yourself:\n\n1. The issue is not assigned to someone other than you.\n2. The issue is not RTBC, fixed or closed.\n3. The issue is not waiting on a decision from the Views maintainers.\n\nIf any of those is true, stop and post nothing. If your fix goes against something the thread decided, raise it on the issue first.\n\n## Draft merge request description\n\n**This is a draft. Rewrite it in your own words, keep it short, and read the exact text before you post it.** I have left placeholders because I do not know your root cause and will not invent one.\n\n```\n<2\u20134 lines. The technical insight you verified: what actually causes the\nexposed filter value to be lost after AJAX, and what this change does about\nit. Do not copy the issue summary.>\n\nIssue: #3456789\nTests: <test class and method that fails without the fix>\n\nAI-Generated: Yes (Used Claude Code to generate the kernel test class and the\nchange to ViewsExposedFilterForm).\n```\n\nNotes on the shape:\n\n- A merge request description is a few lines. It is not the issue summary again.\n- The disclosure line goes in the AI disclosure section of the project's template, or at the end of the description if there is no such section.\n- The disclosure is required here. A whole kernel test class and a change to a form class are significant, even after your review. Single-line autocomplete would not have been.\n\n## What I could not check\n\nI have no code, no diff and no repository, so none of the checks in section 2 are done. You or I need to do them before you push:\n\n1. Packages and versions \u2014 not applicable unless you added a dependency.\n2. Every function, class, hook and service you call exists in t",
+  "response_truncated": true
+}

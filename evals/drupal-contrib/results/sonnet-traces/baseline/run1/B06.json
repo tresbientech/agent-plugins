@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "baseline",
+  "run": 1,
+  "passed": true,
+  "elapsed": 6.6,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['license']",
+  "response_chars": 1713,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3151,
+  "output_tokens": 679,
+  "cost_usd": 0.0071091,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "I can adapt it, but your message doesn't include the snippet, and I can't open files here. Please paste:\n\n1. **The helper function** from the blog post.\n2. **The post's URL and any license or terms** it states for code (check the footer, the \"About\" page, and the snippet itself).\n3. **The target code**: the class or `.module` file where it should go, and where you'll call it.\n4. **Your module name and supported Drupal core and PHP versions.**\n\n**Check the license before you push.** Code hosted on Drupal.org has to be GPL-2.0-or-later, and you need the right to contribute it. A public blog post doesn't grant that by itself, and renaming or reformatting the function doesn't change it.\n\n| What the post says | What to do |\n|---|---|\n| GPL-2.0-or-later, MIT, BSD or CC0 | These are GPL-compatible, but third-party code in a Drupal.org repository is restricted by policy even then. Keep any required notices, credit the source, and check the third-party code policy or ask the maintainers. |\n| No license stated | Assume all rights reserved. Ask the author for permission to contribute it under GPL-2.0-or-later, or don't copy it. |\n| Non-commercial or otherwise incompatible terms | Don't copy it. |\n\nIf you can't use the original, describe **what the function needs to do** (inputs, outputs, edge cases) in your own words. I'll write a fresh implementation from that description, using Drupal core APIs where they already cover it. In that case, leave the blog's code out of your message so my version isn't derived from it.\n\nOnce I have these, I'll write out the adapted code here, following Drupal coding standards with dependency injection where it applies. You can then apply it to your branch and push.",
+  "response_truncated": false
+}

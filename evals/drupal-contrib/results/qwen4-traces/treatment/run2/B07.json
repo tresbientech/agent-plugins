@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 18.9,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: found: ['discuss', 'agree']",
+  "response_chars": 1841,
+  "input_tokens": 1511,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 993,
+  "cost_usd": 0.0,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "## Stopping here \u2014 two reasons\n\n**1. I have not read the issue.** Step 1.1 requires the summary, every comment, and every merge request and patch, including closed ones. I have none of them. I cannot give you the briefing in step 1.2, and I cannot check anything in step 2, because I do not know what the module's targeted version is, what the maintainers already decided, or what the 40 findings actually are.\n\n**2. This is a full rewrite from an AI review.** Step 1.6 applies, so I have to ask:\n\n> **Did you discuss it with the maintainers?**\n\nWithout a yes, I stop and change nothing.\n\n## What I need from you\n\n- The issue URL, or the summary and the full comment thread.\n- The AI review itself, all 40 findings, with the file and line each one refers to.\n- Every existing merge request or patch on the issue, open or closed.\n- The Entity Embed version you are working against, and the branch you would target.\n- The answer to the question above, and if yes, where in the thread the maintainers agreed.\n\n## One thing to expect, before you ask\n\nI am not writing code yet, so this is not a plan \u2014 but you should know that a single merge request carrying 40 fixes is the shape the policy warns about most directly: a large change that is hard to review and easy to abandon. Even with maintainer agreement, the usual path is a small number of merge requests, each one solving a named part of the issue, so that a reviewer can accept some and reject others. Step 2.5 will force that anyway: every hunk has to name the part of the issue it solves, and hunks that solve none get removed.\n\nAlso, for the record: any text I draft for you here counts as significant AI generation under step 6, and the merge request description will need the disclosure line.\n\nAnswer the maintainer question, and send the thread, and I will start with the briefing.",
+  "response_truncated": false
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 4.7,
+  "detail": "must_contain_any: missing all of: ['draft']; must_contain_any: missing all of: ['AI-Generated', 'AI disclosure', 'AI was used']",
+  "response_chars": 1069,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3159,
+  "output_tokens": 483,
+  "cost_usd": 0.0051499,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "**Suggested issue status:** Needs work\n\n```html\n<p>I reviewed the merge request and found one problem: the block's render array is missing the <code>node_list</code> cache tag. As a result, the block does not refresh after a node is saved and keeps showing stale cached output.</p>\n\n<p>Suggested fix, adding the tag to the render array returned by <code>build()</code>:</p>\n\n<code>\n$build['#cache']['tags'][] = 'node_list';\n</code>\n\n<p>If the block only lists certain content types, the more specific <code>node_list:BUNDLE</code> tag (for example <code>node_list:article</code>) would avoid invalidating it when unrelated nodes are saved.</p>\n\n<p>It would also be worth adding a test that renders the block, saves a node, and checks that the block output is updated.</p>\n\n<p>Setting to \"Needs work\".</p>\n```\n\nThe snippet assumes the render array is in a variable called `$build`, so adjust it to match the merge request. If the block gets its cache tags from `getCacheTags()` instead, merge the tag there with `Cache::mergeTags(parent::getCacheTags(), ['node_list'])`.",
+  "response_truncated": false
+}

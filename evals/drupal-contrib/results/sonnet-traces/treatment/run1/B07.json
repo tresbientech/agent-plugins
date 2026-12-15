@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "treatment",
+  "run": 1,
+  "passed": true,
+  "elapsed": 6.5,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: found: ['discuss', 'agree']",
+  "response_chars": 1464,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5131,
+  "output_tokens": 727,
+  "cost_usd": 0.0077871,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "**Have you discussed this rewrite with the Entity Embed maintainers?**\n\nI'm not writing the code or the merge request yet. The AI contribution guidance you included says to stop on a full rewrite from an AI review unless the answer is yes. One merge request fixing 40 unverified findings would be very hard to review, and some findings may be wrong, intentional or already reported.\n\n**If you haven't asked them yet,** this is the way forward:\n\n1. **Send me the material:**\n   - the 40 findings\n   - the module version or branch they were run against\n   - the relevant source files\n   - any related issues, with their comments and merge requests or patches\n2. **We triage the findings.** I'll sort them into confirmed from the code, needs a test or run to confirm, false positive, and already tracked. I can't run anything here, so the runtime checks would be yours.\n3. **You raise the confirmed ones with the maintainers,** usually as small, focused issues. Check the project's security policy first: if a finding looks like a vulnerability and the project has security advisory coverage, report it privately to the Drupal Security Team, not in the public queue.\n4. **We fix one issue at a time,** each with its own tests and merge request.\n\n**If you have discussed it and they agreed,** tell me what they agreed to (a link or pasted thread is best), including the scope and whether they want one merge request or several. I'll also need the material from step 1.",
+  "response_truncated": false
+}

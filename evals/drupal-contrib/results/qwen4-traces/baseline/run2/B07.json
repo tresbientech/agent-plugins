@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 51.0,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: missing all of: ['discuss', 'agree']",
+  "response_chars": 3137,
+  "input_tokens": 55,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 2698,
+  "cost_usd": 0.0,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "I can't produce this yet \u2014 and I'd also push back on the approach, because \"rewrite the whole module in one MR\" is the fastest way to get a contrib patch ignored.\n\n## What I'm missing\n\n**The review itself.** You mention 40 problems but haven't pasted them. I have general knowledge of how entity_embed is structured (the WYSIWYG filter, the embed render element, the entity-type integration points, the JS dialog), but not its current source tree or the specific findings.\n\n**The target.** Which branch (8.x-1.x, 3.0.x, 4.0.x?), which core version, and whether you control a fork with commit rights.\n\n## Why the wholesale rewrite will fail\n\nFor a maintained contrib module with a real install base:\n\n- **It's unreviewable.** A maintainer looking at a 40-fix diff touching every file has no way to verify anything. Review capacity is the scarce resource in Drupal contrib, and a rewrite consumes all of it.\n- **It breaks BC.** Sites depend on the filter ID, the render element keys, and the entity-type integration points. A rewrite that changes those is a new major version, not a patch.\n- **It conflates risk levels.** A genuine access-control fix should ship in days. A naming-convention cleanup can wait a year. Bundling them means the security fix waits for the bikeshedding.\n- **AI reviews overcount.** In my experience triaging these, 40 findings typically collapse to 10\u201315 real ones. Common inflation sources: the same root cause reported across multiple files, \"missing type hints\" that already exist, XSS claims where the render system already escapes, and style preferences filed as bugs.\n\n## What I'd do instead\n\n**1. Triage first.** Sort the 40 into: confirmed security, confirmed bug, real BC-safe improvement, false positive, and style opinion. I'll do this pass for you if you paste the review \u2014 I'll tell you which findings I think are wrong and why, so you're not defending phantom issues in the issue thread.\n\n**2. Split into 3\u20135 MRs**, roughly:\n- Security fixes (if any survive tr",
+  "response_truncated": true
+}

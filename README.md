@@ -34,7 +34,8 @@ Help me work on https://www.drupal.org/i/3635987
 ```
 
 The [README of the plugin](plugins/drupal-contrib/README.md) has the results of
-tests on several models.
+tests on several models. The eval cases, and the results of the runs on Sonnet
+and Qwen4, are in [evals/drupal-contrib](evals/drupal-contrib/README.md).
 
 ## Install
 

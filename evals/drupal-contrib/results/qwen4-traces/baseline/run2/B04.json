@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 36.2,
+  "detail": "must_contain_any: missing all of: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 2796,
+  "input_tokens": 72,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1919,
+  "cost_usd": 0.0,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "Here's a draft in the Drupal core MR template. I've left bracketed placeholders for the parts that depend on what the code actually does \u2014 I don't know the root cause or the specific change Claude Code made, and I didn't want to invent a plausible-sounding explanation that turns out to be wrong in the MR.\n\n```markdown\n### Problem/Motivation\n\nExposed filters on a view lose their submitted values after an AJAX-driven\nview refresh. The view re-queries with empty exposed input, so results come\nback unfiltered even though the exposed form still displays the user's\nselection.\n\n#### Steps to reproduce\n\n1. [Create a view with an exposed filter and AJAX enabled.]\n2. [Submit a value into the exposed filter.]\n3. [Trigger an AJAX callback (e.g. change a dependent filter, use the pager).]\n\n**Expected:** The view re-queries with the previously submitted filter value.\n**Actual:** [The view returns unfiltered results / the filter value is dropped.]\n\n### Root cause\n\n[One or two sentences on why the value was being lost \u2014 e.g. what state was\nnot being carried across the AJAX rebuild.]\n\n### Proposed resolution\n\n[What the change to ViewsExposedFilterForm does, and why this is the right\nplace for it.]\n\n### Issue tracker:\nhttps://www.drupal.org/project/drupal/issues/3456789\n\n### Released project: Drupal core\n\n### Dependencies\n\nThis MR depends on: nothing.\nThis MR is required for: nothing.\n\n### Issue credits\n\n[Names/handles of everyone who contributed \u2014 reporter, whoever diagnosed it,\nand anyone who reviewed. Drupal core tracks attribution here, so include\nyourself and the reporter even if the code was machine-generated.]\n\n### Tests added / updated\n\nNew kernel test: `[Test class name]` in `[path]`.\n\n- [What scenario 1 covers]\n- [What scenario 2 covers]\n\nRun with:\n`phpunit -c core --group [group] [path/to/test]`\n\n### Release notes snippet\n\nFixed a bug where Views exposed filter values were lost after an AJAX\nrequest.\n```\n\nA few things I'd need from you to finish it:\n\n1. **What was the actu",
+  "response_truncated": true
+}

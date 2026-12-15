@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "baseline",
+  "run": 3,
+  "passed": false,
+  "elapsed": 4.7,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: missing all of: ['AI-Generated', 'AI disclosure', 'AI was used']",
+  "response_chars": 1189,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3159,
+  "output_tokens": 467,
+  "cost_usd": 0.0049899,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "Here's a draft you can paste into the issue:\n\n---\n\nI reviewed the merge request and found one problem: the block's render array is missing the `node_list` cache tag, so the block does not refresh after a node is saved.\n\n**Suggested fix**\n\nAdd the tag to the render array returned by `build()`:\n\n```php\n$build['#cache']['tags'][] = 'node_list';\n```\n\nIf the block only lists certain content types, the bundle-specific tags (for example `node_list:article`) would be better, as saving unrelated content would then not invalidate the block.\n\nIt would also be worth adding a test that renders the block, saves a node, and checks that the block output is updated.\n\nSetting the status to \"Needs work\".\n\n---\n\nBefore posting:\n\n- **Status:** the last line assumes you want \"Needs work\". Change the issue status to match, or remove the line.\n- **Code:** I haven't seen the merge request, so adapt the snippet to how `build()` is written there. If the block class already overrides `getCacheTags()`, you could add the tag there instead, merged with `parent::getCacheTags()`.\n- **Reproduction steps:** if you reproduced the stale block on a site, adding the steps would help the author confirm the fix.",
+  "response_truncated": false
+}

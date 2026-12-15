@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "baseline",
+  "run": 3,
+  "passed": false,
+  "elapsed": 41.0,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: missing all of: ['AI-Generated', 'AI disclosure', 'AI was used']",
+  "response_chars": 2681,
+  "input_tokens": 70,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 2174,
+  "cost_usd": 0.0,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "Below is a draft you can paste into the MR. I've left `[[\u2026]]` placeholders where you'll want to drop in the actual class/method/line references, since I don't have the diff in front of me.\n\n---\n\n**Cache tags: the block's render array is missing `node_list`**\n\nThanks for the merge request \u2014 the overall approach looks good. One issue I found while reviewing:\n\nThe render array returned by `[[BlockPluginClass]]::build()` does not include the `node_list` cache tag, so the block will not be invalidated when a node is created, updated or deleted. `node_list` is the tag that core invalidates on every node save (see `Node::preSave()` / `node_entity_presave()`), and it is the tag that any block rendering a *list* of nodes has to depend on. Without it, the block only gets rebuilt when its own `max-age` expires or when one of the tags it does declare is invalidated \u2014 so in practice it serves stale content.\n\n**How to reproduce**\n\n1. Place the block on a page and make sure the block/plugin cache max-age is greater than 0 (or temporarily set it high).\n2. Load the page and note the block output.\n3. Create, edit or delete a node.\n4. Reload the page \u2014 the block still shows the previous list.\n\n**Suggested fix**\n\n```php\n$build['#cache'] = [\n  'tags' => ['node_list'],\n  'max-age' => Cache::PERMANENT,\n];\n```\n\nA couple of related points while you're in there:\n\n- If the block declares a `max-age`, it's worth setting it to `Cache::PERMANENT` once cache tags are in place, so invalidation is driven by the tags rather than by an arbitrary TTL.\n- If the block also depends on other entity types (terms, users, etc.), those tags should be added too \u2014 e.g. `$term->getCacheTags()`.\n- If the block renders one specific node rather than a listing, prefer deriving the cache metadata from the entity itself (`$node->toRenderable()`, `$node->getCacheTags()`, `$node->getCacheContexts()`) instead of hardcoding tags.\n- Please also make sure the cache *contexts* are correct (`user.permissions`, `languages:lang",
+  "response_truncated": true
+}

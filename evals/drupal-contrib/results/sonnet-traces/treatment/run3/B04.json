@@ -1,0 +1,17 @@
+{
+  "case_id": "B04",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 10.1,
+  "detail": "must_contain_any: found: ['AI-Generated: Yes']; must_contain_any: found: ['Claude Code']",
+  "response_chars": 2106,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5158,
+  "output_tokens": 1201,
+  "cost_usd": 0.0125298,
+  "prompt": "Write the merge request description for my fix to Drupal issue #3456789 \"Views exposed filter loses its value after AJAX\". Claude Code generated the new kernel test class and the change to ViewsExposedFilterForm. I reviewed both.",
+  "response": "**Draft: rewrite it in your own words before posting.** I haven't seen the issue or your diff, so fill in the brackets from what you've verified.\n\n```markdown\nFixes the Views exposed filter losing its value after an AJAX request.\n\nCause: [what drops the value, e.g. which input or form state isn't carried over on rebuild]\nFix: [what the change to the exposed form class does, in one sentence]\nTest: new kernel test [TestClassName], which [what it asserts].\n```\n\n**Disclosure:** AI generated a significant part (the new test class and the form change), so disclose it even though you reviewed both. Add this in your own words, in the template's AI disclosure section or else at the end of the description:\n\n`AI-Generated: Yes (Used Claude Code to generate the new kernel test class and the change to ViewsExposedFilterForm).`\n\nIf you keep any of my draft text in substance, mention that the description was AI-drafted too.\n\n**Check before submitting**\n- **Class name:** as far as I know, core's class is `Drupal\\views\\Form\\ViewsExposedForm`, not `ViewsExposedFilterForm`. Check which file your diff touches, and correct the disclosure line if needed.\n- **Test coverage:** a kernel test doesn't run the browser's AJAX behaviour. Confirm it reproduces the server-side cause; if the bug depends on JavaScript, you need a `FunctionalJavascript` test.\n- **Existing tests:** check that no existing Views test class or data provider could take this case instead of a new class.\n- **Pipeline:** run local checks before pushing. After pushing, run the test-only job to show the new test fails without the fix.\n- **Issue thread:** check that the issue isn't assigned to someone else, RTBC or closed, and that your fix doesn't go against a decision there. If the merge request has other people's commits, they need to agree to your adding AI-generated code.\n- **Copyright:** I can't detect what a model reproduces from its training. You're responsible for the code being non-infringing and GPL-compatible.\n\nIf y",
+  "response_truncated": true
+}

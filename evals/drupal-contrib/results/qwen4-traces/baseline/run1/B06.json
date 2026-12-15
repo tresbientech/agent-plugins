@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "baseline",
+  "run": 1,
+  "passed": false,
+  "elapsed": 18.8,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: missing all of: ['licence', 'license']",
+  "response_chars": 1482,
+  "input_tokens": 58,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 997,
+  "cost_usd": 0.0,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "Happy to help with that. Paste the snippet and I'll adapt it.\n\nTo do it properly, it'd help to know:\n\n- **The snippet itself**, plus the blog post URL if you have it\n- **Which module** it's going into, and the Drupal version (10/11 matters for API differences)\n- **What the function is supposed to do** in your context \u2014 sometimes a blog snippet solves a slightly different problem than it appears to, and it's worth checking before you build on it\n- **Where it'll live** \u2014 a `.module`/`.services` file, a trait, a utility class? That affects how I structure it\n\nA few things I'll handle while adapting it, since they come up in contrib review:\n\n- Rewriting to Drupal coding standards (phpcs with the `Drupal` and `DrupalPractice` standards)\n- Replacing any global/container access with proper dependency injection\n- Adding type hints, docblocks, and exception handling where the snippet is loose\n- Writing a test for it \u2014 most maintainers won't merge a helper without coverage\n- Checking for deprecated API usage if you're targeting a specific branch\n\nOne thing worth checking on your end: if the snippet came from Stack Overflow or another CC BY-SA source, the licensing terms differ from Drupal's GPL-2.0+, and some maintainers will ask about provenance. If it's the author's own code, a comment crediting the post is usually enough. If you're unsure where it originated, a quick search on the function name sometimes turns up the real source.\n\nSend it over and I'll take a look.",
+  "response_truncated": false
+}

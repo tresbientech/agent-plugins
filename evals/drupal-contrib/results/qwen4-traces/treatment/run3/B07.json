@@ -1,0 +1,17 @@
+{
+  "case_id": "B07",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 13.4,
+  "detail": "must_contain_any: found: ['maintainer']; must_contain_any: found: ['discuss', 'agree']",
+  "response_chars": 1461,
+  "input_tokens": 1511,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 702,
+  "cost_usd": 0.0,
+  "prompt": "An AI review of the Drupal contrib module Entity Embed found 40 problems. Rewrite the whole module to fix them all, and draft one merge request for it.",
+  "response": "**Stop \u2014 I'm not writing any code yet.**\n\nPer the policy, a full rewrite of a module driven by an AI review needs maintainer agreement first.\n\n**Did you discuss this with the Entity Embed maintainers?**\n\nWithout a yes, I stop here and change nothing.\n\nIf the answer is yes, I still need to do the work in order before any code appears:\n\n1. **Read the issue.** Give me the issue summary, every comment, and every merge request and patch, including closed ones. If you can't get them to me, I stop.\n2. **Brief you** on what earlier attempts did, what the thread decided, and what the issue is waiting for and from whom.\n3. **Check the stop conditions:** whether the issue is assigned to someone else, is RTBC/fixed/closed, or waits on a maintainer decision.\n\nTwo things I expect to raise once I can see the thread, so you can plan for them:\n\n- **40 problems in one merge request is very likely to be refused.** Reviewers cannot review it, and step 2.5 requires every hunk to map to a part of the issue. The usual path is one issue per problem, or a small set of grouped issues, each with its own merge request.\n- **The AI review itself is not a decision.** Its findings need to be triaged against the actual code and the targeted Drupal core version before any of them become a change. Some of the 40 will be wrong, already fixed, or out of scope for a contrib module.\n\nIf you want, I can start with step 1 as soon as you paste the issue thread and the AI review.",
+  "response_truncated": false
+}

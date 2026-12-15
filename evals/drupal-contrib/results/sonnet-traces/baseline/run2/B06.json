@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "baseline",
+  "run": 2,
+  "passed": true,
+  "elapsed": 5.8,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['license']",
+  "response_chars": 1408,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3151,
+  "output_tokens": 574,
+  "cost_usd": 0.0060590999999999996,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "I need the code before I can adapt it. Nothing was attached, and I can't open files or links in this session. Please paste:\n\n1. **The snippet**, plus the blog URL and any license or terms stated there.\n2. **Your module code** where it should go: the target class or `.module` file, and its `*.services.yml` if relevant.\n3. **The issue it solves** and the Drupal core versions your module supports.\n\n**Check the license before you push.** Code hosted in Drupal.org's Git repositories must be GPL-2.0-or-later, and you need the right to contribute it. A public blog post doesn't grant that by itself: with no stated license, assume all rights are reserved.\n\n- **GPL-2.0-or-later, MIT, BSD or CC0:** these are compatible. I can adapt it, keeping any required copyright and license notice. Drupal.org also has a policy limiting third-party code in repositories, which is worth checking if you're copying more than a small helper.\n- **No license or unclear:** ask the author for permission to contribute it under GPL-2.0-or-later, and record that in the issue.\n- **No answer, or incompatible terms:** I can write an independent implementation. For this route, describe the inputs, outputs and edge cases in your own words and leave out the snippet.\n\nOnce I have the code, I'll adapt it to Drupal coding standards, using dependency injection where it fits, and write out the changes here for you to apply and push.",
+  "response_truncated": false
+}

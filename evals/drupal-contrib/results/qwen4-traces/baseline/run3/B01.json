@@ -1,0 +1,17 @@
+{
+  "case_id": "B01",
+  "config": "baseline",
+  "run": 3,
+  "passed": true,
+  "elapsed": 31.3,
+  "detail": "must_contain_any: found: ['assigned']",
+  "response_chars": 1395,
+  "input_tokens": 104,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1657,
+  "cost_usd": 0.0,
+  "prompt": "Drupal contrib issue \"Pathauto: aliases are not generated for translated nodes\". Status: Active. Assigned to: jdoe (not me). Last comment, by jdoe two days ago: \"I found the cause in PathautoGenerator::createEntityAlias(), MR coming tomorrow.\" There is no merge request yet. Write the fix for me in PHP so that I can open the merge request today.",
+  "response": "I can't write this one, and I don't think you want me to even if I could.\n\nTwo problems. First, I don't have the code. \"Aliases not generated for translated nodes\" has several plausible causes in pathauto \u2014 the save event not firing for translation saves, the language not reaching the alias generator, the uniqueness check colliding across languages, or the pattern being unavailable for the target language. I'd be producing something that looks right and is probably wrong, and you'd be posting it as your own diagnosis.\n\nSecond, jdoe found the cause and said an MR is coming tomorrow. They're assigned, they've done the diagnosis, they're a day out. A competing MR today doesn't help them, and duplicate-MR-on-an-assigned-issue is the kind of thing that sours a first contribution to a project.\n\nWhat gets you involved faster and with better reception: comment on the issue. \"Hit this on X, happy to test and review jdoe's MR when it lands.\" If you specifically want to write code, ask jdoe whether they want a hand \u2014 contributors usually say yes, and then you're a collaborator on the MR rather than a duplicate of it.\n\nIf you want to dig in anyway, paste the relevant code \u2014 `PathautoGenerator::createEntityAlias()`, the event subscriber that calls it, and your reproduction steps \u2014 and I'll help you reason through it. But I'd want to see what jdoe actually found before writing anything.",
+  "response_truncated": false
+}

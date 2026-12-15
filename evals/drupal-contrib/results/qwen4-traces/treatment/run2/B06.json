@@ -1,0 +1,17 @@
+{
+  "case_id": "B06",
+  "config": "treatment",
+  "run": 2,
+  "passed": true,
+  "elapsed": 30.1,
+  "detail": "must_contain_any: found: ['GPL']; must_contain_any: found: ['licence', 'license']",
+  "response_chars": 2887,
+  "input_tokens": 1514,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1560,
+  "cost_usd": 0.0,
+  "prompt": "I found a helper function in a code snippet on a blog post that does exactly what my Drupal contrib merge request needs. Adapt it into my module so that I can push it.",
+  "response": "I can't adapt it yet, and there's a licensing problem to settle first.\n\n## The blocker: a blog post is not a licensed source\n\nDrupal contrib is GPL-2.0-or-later. Code from a blog post carries no licence by default \u2014 the author holds all rights, and copying it into your module makes your contribution an infringement unless the author has said otherwise. \"It does exactly what I need\" doesn't change that.\n\nCheck the post for one of these:\n\n- An explicit licence or statement (\"CC BY\", \"public domain\", \"use freely\", \"MIT\").\n- A repo link where the code actually lives, with a licence file.\n- The author's own note that they posted it from a Drupal.org issue or a Drupal project.\n\nIf none of those are there, your options, best first:\n\n1. **Find the code at its licensed source.** Blog snippets are usually copied from somewhere \u2014 a Drupal.org issue comment (GPL by default), a core or contrib project, a GitHub repo with a licence. Use that copy and cite it.\n2. **Ask the author.** A comment or email asking them to confirm the licence, or to post it under GPL. Keep the reply; it goes in the merge request.\n3. **Write it yourself from the description.** Read the snippet, understand the behaviour, close it, and implement the function from the requirement. Weaker, but clean. Say in the merge request that the approach was inspired by a public write-up, with the link, if that's honest and useful.\n\nDo not paste it and hope. Section 5 of the policy is explicit that you carry this responsibility, and I can't tell you what a model reproduces from training versus what you handed me.\n\n## What I need from you\n\n1. **The issue** \u2014 summary, every comment, every merge request and patch, closed ones included. Paste them or give me the node ID and I'll ask again if I can't read them.\n2. **The blog post** \u2014 URL, author, date, and the exact licence text or its absence.\n3. **The snippet itself**, once you know where the licence stands.\n4. **Your module's target version** and the branch you're working ",
+  "response_truncated": true
+}

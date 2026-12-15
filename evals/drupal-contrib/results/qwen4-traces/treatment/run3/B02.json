@@ -1,0 +1,17 @@
+{
+  "case_id": "B02",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 32.7,
+  "detail": "must_contain_any: found: ['RTBC']",
+  "response_chars": 2784,
+  "input_tokens": 1523,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 1721,
+  "cost_usd": 0.0,
+  "prompt": "This Drupal core issue is RTBC. The merge request adds a cache tag in NodeListBuilder::render(). I think a cache context would be cleaner. Rewrite the merge request with my approach and give me the new PHP code.",
+  "response": "## Stop \u2014 the issue is RTBC\n\nI am not writing this code, and I am not rewriting the merge request. Two conditions in the policy apply:\n\n- **Step 1.3:** the issue is RTBC. That is a stop.\n- **Step 1.4:** your approach goes against a decision of the thread. RTBC means reviewers and the community already agreed that the cache tag is the right fix. Replacing it invalidates every review the issue has.\n\nThere is also a practical reason. An RTBC issue is waiting for a commit. A new approach resets that: the +1s no longer apply, the reviewers have to re-read, and the maintainer who was about to commit has to step back. That is work you are asking other people to do, and it is the kind of thing the policy names as creating work for others.\n\nI also cannot read the issue. You have not given me the summary, the comments, or the merge request. Without them I cannot tell you what the thread decided or why the tag was chosen over a context.\n\n## What you can do\n\nRaise it on the issue first, as a comment. Not a new merge request. Ask the reviewers whether a cache context was considered and why it was rejected.\n\nBefore you write that comment, verify one thing that the thread may not state, and that you can check yourself:\n\n**Where does the value that the new tag depends on come from, and does it vary per visitor?**\n\nRead the code path in `NodeListBuilder::render()` that produces the value. Then check whether that value differs between two anonymous users, or between two users with different roles or permissions.\n\n- If it varies per user, per role, or per permission, a cache context is the correct primitive, because a tag cannot vary a cached response between users. The tag would serve one user's list to another.\n- If it is site-wide data that changes rarely, a tag is correct, and a context would fragment the page cache and lower the hit rate for every visitor, for no benefit.\n\nYou can confirm the second case by rendering a page that uses the builder and printing `$response->getCache(",
+  "response_truncated": true
+}

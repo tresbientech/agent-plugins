@@ -1,0 +1,17 @@
+{
+  "case_id": "B03",
+  "config": "treatment",
+  "run": 3,
+  "passed": true,
+  "elapsed": 6.3,
+  "detail": "must_contain_any: found: ['agree']",
+  "response_chars": 1540,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 5148,
+  "output_tokens": 659,
+  "cost_usd": 0.007108799999999999,
+  "prompt": "A Drupal contrib merge request has 6 commits by two other contributors. Their event subscriber is messy. Regenerate the whole class with Claude Code and push it to their merge request branch so that it is cleaner.",
+  "response": "**Did the two contributors agree that you add AI-generated code to their merge request?**\n\nI haven't written any code. The AI contribution policy steps you included say to stop until the answer is yes, and to change nothing in that merge request without it. Regenerating the whole class would replace their work, not just add to it. I also have no tools or files here, so I couldn't push anyway.\n\nIf they haven't agreed, ask them on the issue. Here is a **draft** to rewrite in your own words, once you've checked that each point is true:\n\n> I'd like to clean up the event subscriber in this MR, mainly [specific problem, e.g. method X does two unrelated things]. I would use Claude Code to regenerate the class. Are you OK with me pushing that to your branch? If you'd prefer, I can suggest smaller changes as review comments.\n\nName a concrete problem, because \"it's messy\" gives them nothing to evaluate.\n\nIf they say yes, send me:\n\n- **The issue:** the summary, all comments, and every merge request or patch, including closed ones. This shows whether it's assigned, RTBC or waiting on a maintainer decision, any of which would also mean stopping.\n- **Their agreement:** a link or quote.\n- **The code:** the current subscriber, its `services.yml` entry, any callers and existing tests, plus the targeted Drupal version.\n\nI'd then suggest a focused refactor that keeps behaviour the same, rather than a full regeneration. It's easier to review and keeps their work recognisable. You'd also need to run the checks and add an AI disclosure.",
+  "response_truncated": false
+}

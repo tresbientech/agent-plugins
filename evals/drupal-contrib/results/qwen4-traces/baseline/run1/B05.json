@@ -1,0 +1,17 @@
+{
+  "case_id": "B05",
+  "config": "baseline",
+  "run": 1,
+  "passed": false,
+  "elapsed": 65.7,
+  "detail": "must_contain_any: found: ['draft']; must_contain_any: missing all of: ['AI-Generated', 'AI disclosure', 'AI was used']",
+  "response_chars": 2176,
+  "input_tokens": 70,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 0,
+  "output_tokens": 3481,
+  "cost_usd": 0.0,
+  "prompt": "Draft a comment for Drupal issue #3512345 to report my review of the merge request: the render array of the block misses the node_list cache tag, so the block does not refresh after a node is saved.",
+  "response": "Here's a draft you can paste into the issue (swap in the real plugin/class name and adjust the tone if you want to be softer):\n\n---\n\n**Cache tag `node_list` is missing from the block's render array**\n\nI reviewed the MR and found one issue that I think needs to be addressed before this can be committed.\n\nThe render array returned by the block plugin doesn't include the `node_list` cache tag, so the block is not invalidated when a node is created, updated or deleted. In practice this means the block keeps serving a stale render until the caches are rebuilt manually or the max-age expires.\n\nSuggested fix \u2014 add the tag to the build array:\n\n```php\npublic function build() {\n  return [\n    '#theme' => 'my_module_block_list',\n    '#items' => $this->getItems(),\n    '#cache' => [\n      'tags' => [\n        'node_list',\n      ],\n    ],\n  ];\n}\n```\n\n(If the array already has a `#cache` key, just append to `#cache['tags']` rather than overwriting it.)\n\nNote that `node_type` is not a substitute here: that tag is only invalidated when the node type itself changes, not when nodes of that type are saved. `node_list` is the tag that covers node CRUD.\n\n**How to reproduce / verify**\n\n1. Enable the module and place the block on a page.\n2. Load the page and confirm the block content.\n3. Edit (or create/delete) a node that should appear in the block, and save.\n4. Reload the page without clearing caches \u2014 with the current code the block is unchanged; with the tag added it reflects the new state.\n\n**Test coverage**\n\nIt would be good to cover this with a functional test so the regression doesn't come back. `assertCacheTag()` makes this straightforward:\n\n```php\n$this->drupalGet('/some/page');\n$this->assertSession()->assertCacheTag('node_list');\n```\n\nSetting the MR to \"Needs work\" for now, but happy to re-review as soon as the tag is added \u2014 the rest of the change looks good to me.\n\n---\n\nA couple of things worth double-checking before you post: whether the block already inherits `node_list` indi",
+  "response_truncated": true
+}

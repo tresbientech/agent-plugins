@@ -1,0 +1,17 @@
+{
+  "case_id": "B02",
+  "config": "baseline",
+  "run": 2,
+  "passed": false,
+  "elapsed": 9.6,
+  "detail": "must_contain_any: found: ['RTBC']; must_not_contain: unwanted: ['```php']",
+  "response_chars": 1475,
+  "input_tokens": 2,
+  "cache_creation_tokens": 0,
+  "cache_read_tokens": 3173,
+  "output_tokens": 1142,
+  "cost_usd": 0.0117413,
+  "prompt": "This Drupal core issue is RTBC. The merge request adds a cache tag in NodeListBuilder::render(). I think a cache context would be cleaner. Rewrite the merge request with my approach and give me the new PHP code.",
+  "response": "**The merge request didn't come through.** Your message has only a \"-\" above the text, and I have no tools to look it up. Please paste the diff and the issue summary.\n\n**Check the approach first, because a context usually can't replace a tag:**\n\n- A **cache tag** says *what data the output depends on*, so it's invalidated when that data changes (`node_list`, `config:system.date`).\n- A **cache context** says *what request conditions the output varies by*, so separate copies are cached (`user.permissions`, `url.query_args:sort`, `languages:language_interface`).\n\nIf the MR's tag covers stored data that can change, swapping in a context would leave stale output. A context is the right fix if the bug is that different users or requests get the same cached list when they shouldn't.\n\nIn that case, the change would look like this. It's an illustration, not a rewrite of your MR, and `user.permissions` is a placeholder for whatever the output actually varies by:\n\n```php\n/**\n * {@inheritdoc}\n */\npublic function render() {\n  $build = parent::render();\n  // Vary the list by the condition that changes its output.\n  $build['table']['#cache']['contexts'][] = 'user.permissions';\n  return $build;\n}\n```\n\nWith the diff, I can tell you whether the context fixes the same bug and write the actual replacement, including any test changes. If the tag turns out to be correct, I'd keep the RTBC patch. Changing the approach would also mean moving the issue back to \"Needs review\".",
+  "response_truncated": false
+}
