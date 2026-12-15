@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drupal-code-query",
-  "version": "1.0.6",
-  "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
+  "version": "1.0.7",
+  "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night, and the API docs of core and contrib.",
   "author": {
     "name": "Très Bien Tech",
     "url": "https://tresbien.tech"
@@ -12,6 +12,7 @@
   "license": "MIT",
   "keywords": [
     "drupal",
+    "api-docs",
     "mcp",
     "upgrade",
     "change-records",
@@ -30,7 +31,7 @@
           "Which contrib modules still call drupal_set_message()?",
           "What does my site need to move to Drupal 11?"
         ],
-        "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night.",
+        "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night, and the API docs of core and contrib.",
         "supportURL": "https://github.com/tresbientech/agent-plugins/issues",
         "termsOfServiceURL": "https://mcp.tresbien.tech/terms"
       },
@@ -40,7 +41,8 @@
           "Is check_markup deprecated, and when is its removal scheduled?",
           "Show three change records for Drupal 11.2 and tell me how many are in that range.",
           "What tables can I query in the Drupal dataset, and how should I join them?",
-          "Find the literal text hook_form_alter in Webform and show up to three matching files or file versions."
+          "Find the literal text hook_form_alter in Webform and show up to three matching files or file versions.",
+          "What parameters does Link::createFromRoute take? Show contrib code that calls it."
         ],
         "test_cases": {
           "positive": [
@@ -73,6 +75,12 @@
               "prompt": "Find the literal text hook_form_alter in Webform and show up to three matching files or file versions.",
               "tools_triggered": "search_code",
               "expected_behavior": "Use query=hook_form_alter, literal=true, repos=[webform], limit=3. Report total matches and show only Webform paths and lines present in the response."
+            },
+            {
+              "description": "API docs with examples",
+              "prompt": "What parameters does Link::createFromRoute take? Show contrib code that calls it.",
+              "tools_triggered": "lookup_api_doc",
+              "expected_behavior": "Use name=Link::createFromRoute. Report the signature and the parameters from doc_md, and show up to three examples with their project and file from the result."
             }
           ],
           "negative": [

@@ -8,7 +8,8 @@ ChatGPT app, Antigravity, Cursor and other agents.
 ### drupal-code-query
 
 A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib
-modules and themes, plus core and Drupal CMS, refreshed every night. The plugin
+modules and themes, plus core and Drupal CMS, refreshed every night, and the
+API docs of core and contrib. The plugin
 connects the agent to the MCP server of Drupal Code Query. The tools are
 listed at [mcp.tresbien.tech](https://mcp.tresbien.tech).
 
