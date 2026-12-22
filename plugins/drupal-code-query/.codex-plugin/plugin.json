@@ -1,6 +1,6 @@
 {
   "name": "drupal-code-query",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night, and the API docs of core and contrib.",
   "author": {
     "name": "Très Bien Tech",
@@ -26,7 +26,7 @@
     "privacyPolicyURL": "https://mcp.tresbien.tech/privacy",
     "defaultPrompt": [
       "Which contrib modules still call drupal_set_message()?",
-      "What does my site need to move to Drupal 11?"
+      "Is the Webform module ready for Drupal 12?"
     ],
     "longDescription": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night, and the API docs of core and contrib.",
     "supportURL": "https://github.com/tresbientech/agent-plugins/issues",
@@ -36,6 +36,5 @@
     "logo": "./assets/icon.png",
     "logoDark": "./assets/icon-dark.png"
   },
-  "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }

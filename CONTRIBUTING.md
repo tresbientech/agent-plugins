@@ -14,16 +14,14 @@ Each host reads its own files, and all of them point to the same plugin folder.
 | Antigravity | none | `plugin.json` | `mcp_config.json` |
 | Cursor | `.cursor-plugin/marketplace.json` | `plugin.json` | `mcp.json` |
 
-Every host reads skills from the `skills/` folder of the plugin, except Claude
-Code for `drupal-code-query`.
+Every host reads skills from the `skills/` folder of the plugin.
+`drupal-code-query` has no skill.
 
 In a plugin with an MCP server, the files for Claude Code are in a `claude/`
 subfolder, and the Claude marketplace points to that folder. The check of the
 plugin directory of Claude fails on a `mcp.json` that has fields of another
 host, such as the `extensions` block for OpenAI. Submit the `claude/` folder to
 the directory.
-
-Claude Code reads only the `claude/` folder, which has no skill.
 
 Codex reads `.codex-plugin/plugin.json` before the root `plugin.json`. Its
 `interface` block has the display name, the developer name and the example
