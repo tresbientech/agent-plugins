@@ -30,9 +30,10 @@ Codex reads `.codex-plugin/plugin.json` before the root `plugin.json`. Its
 prompts. The shared schema of the root manifest has no field for them. Keep
 the version, the description and the author the same in every manifest.
 
-The icon is `assets/icon.png`, with `assets/icon-dark.png` for dark themes. Claude
-Code has no field for a dark icon. `drupal-code-query` has a second copy of
-`icon.png` in `claude/assets/`.
+The folders that Claude reads, `plugins/drupal-code-query/claude/` and
+`plugins/drupal-contrib/`, have no image. The plugin directory of Claude refuses
+an update that adds one. Set the icon of a listing in the developer portal. The
+icons in `plugins/drupal-code-query/assets/` are for the other hosts.
 
 ## Checks
 

@@ -1,7 +1,7 @@
 {
   "name": "drupal-contrib",
   "displayName": "Contributing to Drupal with AI",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Contribute to Drupal core and contrib under the Drupal AI policy: read the whole issue, write no code when it is assigned to someone else, RTBC or waiting for a decision, check the change, and disclose AI use.",
   "author": {
     "name": "Très Bien Tech",
@@ -17,6 +17,5 @@
     "contribution",
     "ai-policy",
     "issue-queue"
-  ],
-  "icon": "./assets/icon.png"
+  ]
 }
