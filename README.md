@@ -13,9 +13,17 @@ API docs of core and contrib. The plugin
 connects the agent to the MCP server of Drupal Code Query. The tools are
 listed at [mcp.tresbien.tech](https://mcp.tresbien.tech).
 
-The plugin has one skill, `drupal-upgrade`. The agent scans the site, checks its
-patches after `composer update`, and re-rolls the patches that conflict. It
-then checks each patch file that it wrote with `git apply --numstat`.
+Outside Claude Code, the plugin also has a skill, `drupal-upgrade`. The agent
+scans the site, checks its patches after `composer update`, and re-rolls the
+patches that conflict. It then checks each patch file that it wrote with
+`git apply --numstat`.
+
+The plugin sends each tool call to `mcp.tresbien.tech`. When you check a site or
+its patches, the agent sends `composer.json`, `composer.lock` and the patches.
+For a large lock file, it runs a `curl` command that uploads the files to
+`api.tresbien.tech`. Très Bien Tech runs both servers in France, and deletes these
+files 12 months after it last received them. The
+[privacy policy](https://mcp.tresbien.tech/privacy) has the details.
 
 ```text
 Which contrib modules still call drupal_set_message()?

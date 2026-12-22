@@ -1,6 +1,6 @@
 {
   "name": "drupal-code-query",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night, and the API docs of core and contrib.",
   "author": {
     "name": "Très Bien Tech",
