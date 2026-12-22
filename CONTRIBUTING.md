@@ -22,6 +22,10 @@ plugin directory of Claude fails on a `mcp.json` that has fields of another
 host, such as the `extensions` block for OpenAI. Submit the `claude/` folder to
 the directory.
 
+The skills of such a plugin are in two places, `skills/` and `claude/skills/`,
+because Claude Code reads only the `claude/` folder. Edit both copies. CI fails
+when they differ.
+
 Codex reads `.codex-plugin/plugin.json` before the root `plugin.json`. Its
 `interface` block has the display name, the developer name and the example
 prompts. The shared schema of the root manifest has no field for them. Keep

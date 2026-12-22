@@ -13,6 +13,10 @@ API docs of core and contrib. The plugin
 connects the agent to the MCP server of Drupal Code Query. The tools are
 listed at [mcp.tresbien.tech](https://mcp.tresbien.tech).
 
+The plugin has one skill, `drupal-upgrade`. The agent scans the site, checks its
+patches after `composer update`, and re-rolls the patches that conflict. It
+then checks each patch file that it wrote with `git apply --numstat`.
+
 ```text
 Which contrib modules still call drupal_set_message()?
 What does my site need to move to Drupal 11?
@@ -64,11 +68,13 @@ agy plugin install https://github.com/tresbientech/agent-plugins/tree/main/plugi
 
 Cursor reads `.cursor-plugin/marketplace.json`, which lists both plugins.
 
-Other agents, with the [skills CLI](https://skills.sh). It installs only
-`drupal-contrib`, because `drupal-code-query` has no skill:
+Other agents, with the [skills CLI](https://skills.sh). It installs only the
+skills. `drupal-upgrade` also needs the MCP server at
+`https://mcp.tresbien.tech/mcp`, which you add in the settings of the agent:
 
 ```sh
 npx skills add tresbientech/agent-plugins --skill drupal-contrib
+npx skills add tresbientech/agent-plugins --skill drupal-upgrade
 ```
 
 ## Support

@@ -21,3 +21,10 @@ jobs:
             n=$(jq -r '.mcpServers[].url' "${d}claude/.mcp.json" "${d}mcp.json" "${d}mcp_config.json" | sort -u | wc -l)
             if [ "$n" -ne 1 ]; then echo "::error::$d has $n different MCP URLs"; exit 1; fi
           done
+      - name: Skill copies match
+        run: |
+          for d in plugins/*/; do
+            [ -d "${d}claude" ] || continue
+            [ -d "${d}skills" ] || [ -d "${d}claude/skills" ] || continue
+            diff -r "${d}skills" "${d}claude/skills" || { echo "::error::$d has two different copies of its skills"; exit 1; }
+          done

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "drupal-code-query",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "A fresh view of the Drupal ecosystem: the code of more than 12,500 contrib modules and themes, plus core and Drupal CMS, refreshed every night, and the API docs of core and contrib.",
   "author": {
     "name": "Très Bien Tech",
@@ -40,7 +40,6 @@
           "Which Drupal core versions does Webform support? Show the two latest releases of its newest branch.",
           "Is check_markup deprecated, and when is its removal scheduled?",
           "Show three change records for Drupal 11.2 and tell me how many are in that range.",
-          "What tables can I query in the Drupal dataset, and how should I join them?",
           "Find the literal text hook_form_alter in Webform and show up to three matching files or file versions.",
           "What parameters does Link::createFromRoute take? Show contrib code that calls it."
         ],
@@ -63,12 +62,6 @@
               "prompt": "Show three change records for Drupal 11.2 and tell me how many are in that range.",
               "tools_triggered": "list_change_records",
               "expected_behavior": "Use from=11.2, to=11.2, limit=3. Report the returned total and the titles and record IDs of the three results."
-            },
-            {
-              "description": "Index documentation",
-              "prompt": "What tables can I query in the Drupal dataset, and how should I join them?",
-              "tools_triggered": "describe_dataset",
-              "expected_behavior": "Request the overview without arguments. Identify at least two documented views and a join explicitly supported by the returned map."
             },
             {
               "description": "Scoped source search",
@@ -101,7 +94,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Adds OpenAI listing metadata and review examples for this release.",
+        "release_notes": "Adds the drupal-upgrade skill: scan a site, check its patches after composer update, re-roll the patches that conflict, and check each patch file that the agent wrote.",
         "countries": []
       }
     }
